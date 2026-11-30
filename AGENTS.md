@@ -3,8 +3,8 @@
 The documentation site for Local Operator — guides for the terminal UI, the
 desktop app, the mobile relay, the browser extension, workflow automations,
 exec mode, the Python SDK and the wider ecosystem. Deployed at
-**https://docs.local-operator.com** (Railway), source on GitHub
-(`damianvtran/local-operator-docs`).
+**https://docs.local-operator.com** (AWS EKS via Argo CD; see `## Deployment`),
+source on GitHub (`damianvtran/local-operator-docs`).
 
 This file is the maintenance guide: what the parts are, how the generated
 artifacts stay in sync with the content, and the exact commands the repo's
@@ -100,8 +100,7 @@ pnpm build         # prebuild (generate-versions + generate-search-index + desig
 ```
 
 CI (`.github/workflows/ci.yml`) runs all four on every PR and every push to
-`main`. Railway runs `pnpm build` + `pnpm start` on deploy; if it fails, the
-previous deployment stays live.
+`main`. Production runs on AWS EKS via Argo CD (see `## Deployment`).
 
 ## Design essentials
 
@@ -223,4 +222,9 @@ DNS record remains, and nothing in this repository reads one.
   explain **why** and the constraint, never the what.
 - No absolute paths to anyone's home directory in any file in this repo, and
   no personal details — it is public.
+- Target **2 waves of review** on material PRs (Wave 1 thorough review by
+  consolidated `reviewer` + `designer` if visual/layout changed → single
+  batched remediation → Wave 2 delta check; clean = terminal with no empty
+  remediation replies). Skip multi-agent review ceremonies on trivial doc/typo
+  fixes where CI (`lint`, `check-types`, `test`, `build`) suffices.
 - When a pipeline changes, this file changes with it.
