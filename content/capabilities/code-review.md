@@ -103,11 +103,14 @@ carried unrelated fixes; whether a stale review still stands is your call.
 
 ## The Code review tab
 
-In the desktop app, **Code review** is a tab on the right-hand rail, listed
-beside the run, asks, browser, console and canvas tabs — last, so adding it
-moves none of the others. It is there whenever you are in a session, including
-when there is nothing to show yet — an empty tab says so — and a dot marks it
-when an opened request has findings open or failing checks.
+In the desktop app, **Review** lives in the top-right **Overview** card beside
+**Browser**, **Console**, and **Files** — with a count badge and an attention
+dot when an opened request has findings open or failing checks — and linked
+pull requests also appear inline under **Pull requests** in Overview. Clicking
+**Review** or any pull request opens the **Code review** tab inside the docked
+**Right Canvas**, where outer-bar pill tabs switch cleanly between open tools.
+It is available whenever you are in a session, including when there is nothing
+to show yet — an empty tab says so.
 
 Each row shows:
 
@@ -122,12 +125,6 @@ Each row shows:
 
 Click a row to open the request in your system browser. The tab's refresh
 button re-reads the session's requests on demand.
-
-A **count chip** in the composer's status row, after the other count chips
-(subagents, jobs, wakes and monitors), shows how many code requests the session
-has (`3 code requests`). It appears once there is at least one visible request,
-its tooltip splits the count into opened and mentioned, and clicking it reveals
-the tab; it never closes it.
 
 When a read goes wrong the tab says so in place and keeps the last known data:
 a row that could not refresh reads `Couldn't refresh:` followed by the
@@ -195,7 +192,7 @@ or an action.
 
 {% cards %}
 {% card title="Desktop app" href="/surfaces/desktop" icon="monitor" %}
-The right-hand rail, run details and the rest of the window the tab lives in.
+The Overview card, docked Right Canvas, and the rest of the window the tab lives in.
 {% /card %}
 {% card title="Always-on & proactive agents" href="/capabilities/always-on" icon="clock" %}
 Wakes and monitors — the way to be told when a review moves.

@@ -62,9 +62,9 @@ export const OG_CARDS: Record<string, OgCard> = {
 		source: "ec4e39d47883",
 	},
 	"/surfaces/desktop": {
-		file: "/og/surfaces-desktop.bf0c07e2.png",
-		alt: "Local Operator Docs. Desktop app. Install the desktop app, sign in, and learn the window — chat with run details, the tool trace, projects, schedules, themes, and the Agent hub inside the app.",
-		source: "bf0c07e21a77",
+		file: "/og/surfaces-desktop.89959b89.png",
+		alt: "Local Operator Docs. Desktop app. Install the desktop app, sign in, and learn the window — chat with the Overview card and Right Canvas, tool trace, projects, schedules, themes, and Agent hub.",
+		source: "89959b891f18",
 	},
 	"/surfaces/mobile-relay": {
 		file: "/og/surfaces-mobile-relay.bb6ff878.png",

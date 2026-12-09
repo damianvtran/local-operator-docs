@@ -22,8 +22,9 @@ One install is one pool of sessions, and several front ends drive it:
 
 - **Terminal.** `lop` opens a full-screen TUI: streaming transcripts,
   expandable tool cards, an approval prompt before anything writes.
-- **Desktop app.** A window for the same work — chat with run details,
-  projects, schedules, a browser, and the Agent hub.
+- **Desktop app.** A window for the same work — chat with a live Overview
+  card and docked Right Canvas, projects, schedules, a browser, and the Agent
+  hub.
 - **Phone.** The mobile relay lets you watch, steer, or start sessions from
   your phone, against the machine doing the work.
 - **Browser extension.** The agent gets the browser you are already signed

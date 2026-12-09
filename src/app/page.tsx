@@ -214,8 +214,8 @@ export default function HomePage() {
 							darkSrc="/shots/ui/team-run-hero-2x-dark.webp"
 							width={2560}
 							height={1800}
-							alt="Local Operator shows agents and teams in the left sidebar, a checkout recovery conversation and composer in the center, and three active subagents in Run details on the right."
-							caption="Staged demo: the Product team’s manager splits checkout recovery into parallel tasks for a UX reviewer, designer, and coder."
+							alt="Local Operator shows a calm left sidebar with agents and teams, a minimal Checkout recovery header over the conversation and composer in the center, and a compact top-right Overview card tracking three active subagents, an open pull request, and workspace files."
+							caption="Staged demo: the Product team’s manager splits checkout recovery into parallel tasks for a coder, designer, and reviewer, tracked in the top-right Overview card."
 						/>
 					</div>
 				</div>
