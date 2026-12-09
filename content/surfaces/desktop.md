@@ -1,15 +1,15 @@
 ---
-description: Install the desktop app, sign in, and learn the window — chat with run details, the tool trace, projects, schedules, themes, and the Agent hub inside the app.
+description: Install the desktop app, sign in, and learn the window — chat with the Overview card and Right Canvas, tool trace, projects, schedules, themes, and Agent hub.
 section: surfaces
 order: 2
 ---
 
 # Desktop app
 
-The desktop app is the same runtime in a full window: chat with a run-details
-pane, a projects board, schedules, a browser the agent can share, and the
-Agent hub. It ships its own backend, so a separate `lop` install is optional
-— it uses one when it finds it.
+The desktop app is the same runtime in a full window: chat with a top-right
+Overview card and seamless docked Right Canvas, a projects board, schedules, a
+browser the agent can share, and the Agent hub. It ships its own backend, so a
+separate `lop` install is optional — it uses one when it finds it.
 
 ## Install
 
@@ -33,29 +33,43 @@ open the browser and use your existing subscription; API-key providers take a
 pasted key; and you can connect a Radient account for Radient Automatic,
 which picks a model for each step and saves a Pass on your machine.
 
-Then the window opens on an empty chat. The rail on the left is the map:
+Then the window opens on an empty chat. A calm left sidebar holds your
+navigation, agents, teams, and conversations — with sidebar collapse,
+back/forward history, and Search (⌘K) along its top edge:
 
-- **New chat** (⌘N) and **Search** (⌘K)
-- **Aida** — the built-in chief of staff
-- **Agents** and **Projects** — reusable agents, and durable workstreams
-- **Schedules** — wakes with their cadence and run history
+- **New chat** (⌘N) and **Aida** — start fresh, or open the built-in chief of staff
+- **Notifications** and **Library** — run alerts and saved outputs
+- **Projects** and **Agents** — durable workstreams and reusable agents
 - **Browser** — a browser in the app the agent can drive
-- **Agent hub** — community agents you can pull into your own setup
-- **Mesh** — the devices you have paired
+- **More** — expands to **Schedules**, **Agent hub**, and **Mesh** (paired devices)
 
-{% figure src="/shots/ui/app-shell-chat-light.webp" alt="Desktop app with left navigation, Release checklist and Launch notes tabs in the title bar, a three-step release checklist in chat, and an inset composer below." caption="Local Operator v0.64.8 with a sample conversation." /%}
+{% figure src="/shots/ui/app-shell-chat-light.webp" alt="Local Operator desktop window with a calm left sidebar, a minimal top header showing the Reconcile the March invoices chat title, the conversation and inset composer in the center, and a compact top-right Overview card listing subagents, pull requests, wakes, and files." caption="Local Operator v0.70.2 with an active conversation and the top-right Overview card." /%}
 
-## Chat and run details
+## Chat, Overview, and Right Canvas
 
-The middle column is the conversation. On the right, **run details** keeps
-the work visible while it happens: which subagents are running (with elapsed
-time, context and spend), and the session's to-do list, updated as items
-close.
+A minimal top header shows just the conversation title on the left and toggles
+for the Overview card and Right Canvas on the right, keeping the transcript
+uncluttered.
+
+In the top-right corner of the conversation, the compact **Overview** card
+keeps live session activity visible without taking over the window:
+
+- Quick-launch rows open **Browser**, **Console**, **Files**, and **Review**
+  inside the docked **Right Canvas**, with count badges and attention dots.
+- Collapsible sections track linked **Projects**, single-line **Subagents**
+  (hover any row for a card with full status and details), **Pull requests**,
+  **Monitors**, **Wakes**, **Files**, and **MCP servers**.
+
+When you open a tool surface, it docks seamlessly into the **Right Canvas**
+beside the chat, with outer-bar pill tabs to switch cleanly between open
+surfaces.
 
 You stay in control of the pace:
 
 - Approvals surface as cards in the transcript — the exact command first,
   then Approve or Deny.
+- Questions from the agent appear in a compact **Ask** stepper directly above
+  the composer, so you answer right where you type without losing your place.
 - Type while the agent works and your message lands as steering, at the next
   step.
 - The composer's pickers switch the model and the reasoning effort without
@@ -64,18 +78,20 @@ You stay in control of the pace:
 ## The tool trace
 
 Every tool call leaves a row in the transcript — no invisible action. Rows
-expand to the full command and its output, risky calls are held at an
-approval card, and questions from the agent show up in the same stream.
+expand inline to the full command and its output, risky calls pause at an
+approval card, and questions from the agent surface in the Ask stepper above
+the composer.
 
-{% figure src="/shots/ui/chat-trace-light.webp" alt="A working session's transcript: tool rows for commands run, a risky action waiting on an approval card, and a question the agent asked." caption="A working session: tool rows, a risky action waiting on approval, and a question the agent asked." /%}
+{% figure src="/shots/ui/chat-trace-light.webp" alt="A working session in Local Operator showing a collapsed file read row and an expanded Python command row with its output inside the transcript, beside the calm left sidebar and top-right Overview card." caption="A working session: tool rows expand inline to show the exact command and its output." /%}
 
 ## Projects and schedules
 
 **Projects** gather related sessions into a durable workstream, so work that
-spans days or several conversations keeps its shape. The board shows each
-project's state at a glance.
+spans days or several conversations keeps its shape. Switch between **List**,
+**Board**, and **Timeline** views to see each project's stage, due date,
+milestone progress, and live sessions at a glance.
 
-{% figure src="/shots/ui/projects-board-light.webp" alt="The projects board with active, paused and done columns, each holding project cards." caption="The projects board: active, paused and done columns." /%}
+{% figure src="/shots/ui/projects-board-light.webp" alt="The Projects board with List, Board, and Timeline views and Planning, Active, QA, Validation, and Done columns, each holding project cards with due dates, milestone counts, and live session indicators." caption="The Projects board: Planning, Active, QA, Validation, and Done columns." /%}
 
 **Schedules** is the desktop view of wakes — future turns a session has armed
 for itself. Each row shows the next run, the cadence, and how many times it
@@ -84,22 +100,28 @@ has fired. (How wakes behave is covered in
 
 {% figure src="/shots/ui/schedules-light.webp" alt="The schedules page listing scheduled tasks, each with its next run time, cadence and run count." caption="Schedules: the next run, the cadence, and how often each task has fired." /%}
 
-## Themes
+## Themes and translucent window
 
-Settings → **Appearance** has 59 themes — grouped dark and light, from the
-brand's Local Operator Dark (the default) to Dracula, Gruvbox, Catppuccin,
-Tokyo Night and more. Pick one and the app remembers it across restarts.
+Settings → **Appearance** has 59 built-in themes — grouped dark and light, from
+the brand's Local Operator Dark (the default) to Dracula, Gruvbox, Catppuccin,
+Tokyo Night and more — plus **Customize** and **Import theme** for your own
+palettes. On supported macOS systems, you can also opt into **Translucent window**
+(off by default; Windows support is pending verification), which clamps
+translucency so text stays readable on every theme. Pick a setup and the app
+remembers it across restarts.
 
-{% figure src="/shots/ui/appearance-light.webp" alt="The appearance settings page showing themes as swatches in dark and light groups." caption="Appearance: 59 themes as swatches, grouped dark and light." /%}
+{% figure src="/shots/ui/appearance-light.webp" alt="The Appearance settings page with Customize and Import theme buttons above theme preview swatches grouped by palette." caption="Appearance: 59 built-in themes as preview swatches, plus theme customization and opt-in Translucent window on macOS." /%}
 
 ## The Agent hub inside the app
 
-The **Agent hub** page browses Radient's community registry without leaving
-the app: categories on the left, then agent cards with likes, downloads and
-a Get button that pulls the agent into your setup. The same registry is
-reachable from the CLI — see [Agent Hub](/capabilities/agent-hub).
+The **Agent hub** page browses Radient's public registry and your
+organization's shared agents and teams without leaving the app: categories on
+the left, Agents and Teams tabs plus scope toggle on top, and cards with
+descriptions, tags, download counts, and a **Get** button that pulls the agent
+into your setup. The same registry is reachable from the CLI — see
+[Agent Hub](/capabilities/agent-hub).
 
-{% figure src="/shots/ui/agent-hub-dark.webp" alt="The Agent hub page in the dark theme: categories on the left and a grid of community agent cards with Get buttons." caption="The Agent hub: categories on the left, community agents with Get buttons." /%}
+{% figure src="/shots/ui/agent-hub-dark.webp" alt="The Agent hub page in the dark theme: Agents and Teams tabs, Public hub and organization scope toggle, categories on the left, and a grid of agent cards with tags, download counts, and Get buttons." caption="The Agent hub: categories on the left, public or organization-shared agents with Get buttons." /%}
 
 ## Updating
 

@@ -18,7 +18,7 @@ search and sorting on top, and cards that carry each agent's description,
 tags, likes, favourites and download count. The **Get** button pulls the
 agent without leaving the page.
 
-{% figure src="/shots/ui/agent-hub-light.webp" alt="The Agent hub page in the light theme: category rail on the left, agent cards with descriptions, tags, likes and Get buttons." caption="The Agent hub: categories on the left, community agents with Get buttons." /%}
+{% figure src="/shots/ui/agent-hub-light.webp" alt="The Agent hub page in the light theme: Agents and Teams tabs, Public hub and organization scope toggle, category rail on the left, and agent cards with descriptions, tags, download counts, and Get buttons." caption="The Agent hub: categories on the left, public or organization-shared agents with Get buttons." /%}
 
 {% figure src="/shots/ui/agent-hub-dark.webp" alt="The same Agent hub page rendered in the dark theme." caption="The same page in the dark palette." /%}
 
