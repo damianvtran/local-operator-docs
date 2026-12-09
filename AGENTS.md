@@ -143,8 +143,8 @@ previous deployment stays live.
   (`scripts/capture-evidence.mjs`; `--use-mock-keychain`, throwaway profile),
   or the headless-Electron driver (`docs/agent-driver.md` there). Never a
   hand-drawn mock — if a scene does not exist as a story, add one there first.
-- **The home hero** is captured at 1280×900 CSS pixels with a 2× device scale
-  factor → a 2560×1800 WebP pair (light + dark). If the aspect changes, update
+- **The home hero** is captured at 1680×1080 CSS pixels with a 2× device scale
+  factor → a 3360×2160 WebP pair (light + dark). If the aspect changes, update
   the `Figure` `width`/`height` reservations on the home page in the same
   commit — they exist so the above-the-fold image does not shift the page on
   load.
