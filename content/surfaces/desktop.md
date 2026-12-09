@@ -100,17 +100,17 @@ has fired. (How wakes behave is covered in
 
 {% figure src="/shots/ui/schedules-light.webp" alt="The schedules page listing scheduled tasks, each with its next run time, cadence and run count." caption="Schedules: the next run, the cadence, and how often each task has fired." /%}
 
-## Themes and Window Glass
+## Themes and translucent window
 
 Settings → **Appearance** has 59 built-in themes — grouped dark and light, from
 the brand's Local Operator Dark (the default) to Dracula, Gruvbox, Catppuccin,
 Tokyo Night and more — plus **Customize** and **Import theme** for your own
-palettes. On supported macOS and Windows systems, you can also opt into
-**Window Glass** (translucent window), which is off by default and clamps
+palettes. On supported macOS systems, you can also opt into **Translucent window**
+(off by default; Windows support is pending verification), which clamps
 translucency so text stays readable on every theme. Pick a setup and the app
 remembers it across restarts.
 
-{% figure src="/shots/ui/appearance-light.webp" alt="The Appearance settings page with Customize and Import theme buttons above theme preview swatches grouped by palette." caption="Appearance: 59 built-in themes as preview swatches, plus theme customization and opt-in Window Glass." /%}
+{% figure src="/shots/ui/appearance-light.webp" alt="The Appearance settings page with Customize and Import theme buttons above theme preview swatches grouped by palette." caption="Appearance: 59 built-in themes as preview swatches, plus theme customization and opt-in Translucent window on macOS." /%}
 
 ## The Agent hub inside the app
 
