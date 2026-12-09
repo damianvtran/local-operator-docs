@@ -212,10 +212,10 @@ export default function HomePage() {
 						<Figure
 							src="/shots/ui/team-run-hero-2x-light.webp"
 							darkSrc="/shots/ui/team-run-hero-2x-dark.webp"
-							width={2560}
-							height={1800}
-							alt="Local Operator shows a calm left sidebar with agents and teams, a minimal Checkout recovery header over the conversation and composer in the center, and a compact top-right Overview card tracking three active subagents, an open pull request, and workspace files."
-							caption="Staged demo: the Product team’s manager splits checkout recovery into parallel tasks for a coder, designer, and reviewer, tracked in the top-right Overview card."
+							width={3360}
+							height={2160}
+							alt="Local Operator shows a calm left sidebar with agents and teams, a centered Checkout latency & retry audit conversation featuring inline generative UI — a regional p95 latency grouped bar chart and rollout summary table — with left checkpoint ticks and a centered composer, and a floating top-right Overview card tracking the linked project, two active single-line subagents, open pull requests, monitors, and files."
+							caption="Staged demo: product-team reviews regional checkout latency inline with a chart and summary table while dispatching coder and designer subagents tracked in the top-right Overview card."
 						/>
 					</div>
 				</div>
