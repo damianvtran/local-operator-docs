@@ -14,13 +14,10 @@ session between your machines — reached through a Radient personal tunnel, or
 any tunnel or URL you run yourself plus the relay password.
 
 {% callout type="note" %}
-**In development.** The app is built and exercised in the open — against a mock
-relay, a frame audit and its own test suite — but no build has been published
-yet: it is not in the App Store, TestFlight or Google Play, and no GitHub
-Release has been cut. Push notifications are designed, not built. Everything
-below is what the app on `main` does today; the
-[repository](https://github.com/damianvtran/local-operator-mobile) is where it
-lives.
+**Check your version.** The phone microphone instructions below apply to
+[Mobile 0.2.6](https://github.com/damianvtran/local-operator-mobile/tree/v0.2.6)
+paired with Local Operator 0.126.5 or later. The iOS 0.2.6 update is still
+awaiting App Store review.
 {% /callout %}
 
 {% figure src="/shots/mobile-app/welcome-light.png" alt="The app's first-launch screen: 'Your agent runs on your computer.' above a Sign in with Radient button, with Set up your own tunnel beneath it." caption="First launch: sign in with Radient, or set up your own tunnel." /%}
@@ -114,6 +111,15 @@ You stay in control of the pace: approvals surface as cards in the transcript �
 the command first, then Approve, Deny, or always allow for the session.
 
 {% figure src="/shots/mobile-app/approval-light.png" alt="An approval card in a session's transcript — 'approval requested · bash', the command it wants to run, and Approve and Deny buttons above an 'Always allow bash in this session' checkbox." caption="An approval in the transcript: the command it wants to run, then Approve, Deny, or always allow for the session." /%}
+
+## Add your phone’s microphone
+
+First [set up My voice only](/capabilities/voice-lock#set-up-my-voice-only)
+on the desktop. On the paired phone, go to **Settings → Voice Lock → Add this
+phone’s mic**. Read the disclosure, choose **Start recording**, say the phrase
+and tap **Stop & save**. The sample goes through your computer to Radient,
+which adds an encrypted voiceprint to your existing profile. This step is
+optional.
 
 ## Schedules and projects
 

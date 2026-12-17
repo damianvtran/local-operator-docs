@@ -1,0 +1,307 @@
+/* The same figure sits in a half-width hero and a full article column.
+   Size to its own measure so neither the sidebar nor the TOC can crush it. */
+.walkthrough {
+	container-type: inline-size;
+}
+.walkthrough-scene {
+	display: flex;
+	min-height: 21rem;
+	padding: clamp(1rem, 5cqw, 2rem);
+	pointer-events: none;
+}
+@media (scripting: none) {
+	.walkthrough-steps {
+		display: none;
+	}
+}
+.walkthrough-scene[aria-hidden="true"] {
+	visibility: hidden;
+}
+.walkthrough-steps[data-kind="computer"] {
+	grid-template-columns: repeat(2, 1fr);
+}
+@container (min-width: 32rem) {
+	.walkthrough-steps[data-kind="voice"] {
+		grid-template-columns: repeat(6, 1fr);
+	}
+}
+.speech-track {
+	display: grid;
+	grid-template-columns: 4rem 1fr;
+	align-items: center;
+	gap: 0.25rem 1rem;
+	font-size: var(--text-prose);
+}
+.speech-track > :first-child {
+	font-size: var(--text-body);
+	font-weight: 500;
+}
+.speech-track > :last-child {
+	grid-column: 1 / -1;
+}
+@container (min-width: 30rem) {
+	.speech-track {
+		grid-template-columns: 4rem 27% 1fr;
+	}
+	.speech-track > :last-child {
+		grid-column: auto;
+	}
+}
+.wave {
+	height: 2.75rem;
+	color: var(--color-accent);
+}
+.wave[data-voice="normal"],
+.wave[data-voice="quiet"] {
+	width: min(100%, 16rem);
+	margin-inline: auto;
+	height: 3.5rem;
+}
+.wave[data-voice="nearby"] {
+	color: var(--color-ink-muted);
+	height: 2rem;
+}
+.wave > span {
+	width: 2%;
+}
+.nearby-words {
+	position: relative;
+	justify-self: start;
+}
+.nearby-words::after {
+	content: "";
+	position: absolute;
+	inset: 50% 0 auto;
+	height: 1px;
+	background-color: currentColor;
+	transform-origin: left;
+}
+.calendar-scan,
+.review-pointer {
+	opacity: 0;
+}
+
+/* Match the desktop dock: the shelf sits 5px outside the writing well.
+   Separate catchlights stop short of both shoulders. */
+.sample-dock {
+	position: relative;
+	isolation: isolate;
+	container-type: inline-size;
+	border-radius: calc(var(--radius-lg) + 5px);
+	padding: 0 5px 5px;
+}
+.sample-editor {
+	padding: 6px 8px 4px;
+}
+@media (forced-colors: none) {
+	.sample-dock::before {
+		content: "";
+		position: absolute;
+		inset: 40% 2% 0;
+		border-radius: inherit;
+		z-index: -2;
+		background: light-dark(
+			color-mix(in srgb, var(--color-ink-muted) 34%, transparent),
+			color-mix(in srgb, var(--color-scrim), black 46%)
+		);
+		filter: blur(8px);
+		opacity: 0.65;
+	}
+	/* The shelf must paint above the underprint. On the parent itself its
+	   background sits underneath both pseudo-elements and creates a dark lip. */
+	.sample-dock::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		z-index: -1;
+		background-color: var(--color-surface);
+		background-image:
+			linear-gradient(
+				90deg,
+				transparent,
+				color-mix(in srgb, white 12%, transparent) 34% 61%,
+				transparent
+			),
+			linear-gradient(
+				0deg,
+				color-mix(in srgb, var(--color-scrim) 42%, transparent),
+				transparent 7px
+			);
+		background-position:
+			14% top,
+			center;
+		background-size:
+			55% 1px,
+			100% 100%;
+		background-repeat: no-repeat;
+	}
+	.sample-editor {
+		background-image:
+			linear-gradient(
+				90deg,
+				transparent,
+				color-mix(in srgb, white 25%, transparent) 36% 60%,
+				transparent
+			),
+			linear-gradient(
+				180deg,
+				light-dark(
+					color-mix(in srgb, var(--color-ink-muted) 3%, transparent),
+					color-mix(in srgb, white 2%, transparent)
+				),
+				transparent 38px
+			);
+		background-position:
+			9% top,
+			center top;
+		background-size:
+			61% 1px,
+			100% 100%;
+		background-repeat: no-repeat;
+	}
+}
+
+/* Manual stages show their resolved frame. Let the same CSS timeline govern
+   the waves, the reveal and the advance event: no timers or hidden loops. */
+@media (prefers-reduced-motion: no-preference) {
+	.walkthrough:not([data-motion="still"]) {
+		.walkthrough-clock {
+			animation: draw var(--scene-time) linear both;
+		}
+		.walkthrough-scene[aria-hidden="false"] {
+			animation: arrive 360ms var(--ease-out-quart) both;
+			.opt-check {
+				animation: arrive 300ms 2s both;
+			}
+			.opt-action {
+				animation: press-action 4s both;
+			}
+			.wave > span {
+				animation: syllable 1.2s ease-in-out var(--offset) infinite;
+			}
+			.wave[data-voice="nearby"] {
+				animation: settle 1s 1.5s both;
+			}
+			.wave[data-voice="you"] {
+				animation: settle 1s 4s both;
+			}
+			.take-progress {
+				animation: draw 4.6s linear both;
+			}
+			.your-track {
+				animation: arrive 520ms 1.5s both;
+			}
+			.nearby-words::after {
+				animation: draw 460ms 4.4s both;
+			}
+			.kept-words {
+				animation: arrive 540ms 4.8s both;
+			}
+			.review-pointer {
+				animation: send 1.5s 1.6s both;
+			}
+			.send-action {
+				animation: press-action 3s both;
+			}
+			.sent-confirmation {
+				animation: arrive 400ms 3s both;
+			}
+			.query {
+				animation: arrive 400ms 600ms both;
+			}
+			.calendar-scan {
+				animation: scan 1.4s 1s both;
+			}
+			.calendar-event {
+				animation: arrive 420ms 2.2s both;
+			}
+			.calendar-answer {
+				animation: arrive 500ms 3s both;
+			}
+		}
+	}
+	.walkthrough[data-motion="pause"] *,
+	.walkthrough[data-motion="pause"] *::after {
+		animation-play-state: paused !important;
+	}
+}
+@keyframes arrive {
+	from {
+		opacity: 0;
+		transform: translateY(0.5rem);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+@keyframes draw {
+	from {
+		transform: scaleX(0);
+	}
+	to {
+		transform: scaleX(1);
+	}
+}
+@keyframes settle {
+	to {
+		transform: scaleY(0.65);
+	}
+}
+@keyframes syllable {
+	0%,
+	100% {
+		transform: scaleY(0.48);
+	}
+	25% {
+		transform: scaleY(1.1);
+	}
+	50% {
+		transform: scaleY(0.28);
+	}
+	78% {
+		transform: scaleY(0.9);
+	}
+}
+@keyframes press-action {
+	0%,
+	78%,
+	100% {
+		transform: scale(1);
+	}
+	86% {
+		transform: scale(0.93);
+	}
+}
+@keyframes send {
+	0% {
+		opacity: 0;
+		transform: translate(-5rem, 1rem);
+	}
+	20%,
+	85% {
+		opacity: 1;
+	}
+	60%,
+	100% {
+		transform: translate(0, 0);
+	}
+	100% {
+		opacity: 0;
+	}
+}
+@keyframes scan {
+	0% {
+		opacity: 0;
+		transform: translateY(0);
+	}
+	20%,
+	85% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+		transform: translateY(4rem);
+	}
+}

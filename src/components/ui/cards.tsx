@@ -22,7 +22,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Cards and Card: link cards for home grids and "next steps" blocks.
+ * Keep the Markdoc card syntax, but present related reading as a single list.
  *
  * Icons are named in content (`icon="rocket"`) and resolved through an
  * allowlist — content may not name an arbitrary import, and an unknown name
@@ -54,7 +54,7 @@ export function Cards({
 	className?: string;
 }) {
 	return (
-		<div className={cn("grid gap-4 sm:grid-cols-2", className)}>{children}</div>
+		<div className={cn("divide-y divide-hairline", className)}>{children}</div>
 	);
 }
 
@@ -74,22 +74,25 @@ export function Card({
 
 	const body = (
 		<>
-			<span className="flex items-center gap-2 text-heading font-semibold text-ink">
-				<Icon className="size-4 text-accent" aria-hidden="true" />
-				{title}
-				<ArrowRight
-					className="ml-auto size-4 text-ink-dim transition-transform duration-fast ease-out-quart group-hover:translate-x-0.5"
-					aria-hidden="true"
-				/>
-			</span>
-			{children ? (
-				<span className="text-body-sm text-ink-muted">{children}</span>
-			) : null}
+			<Icon className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" />
+			<div className="min-w-0 flex-1">
+				<span className="text-heading text-ink group-hover:underline underline-offset-4">
+					{title}
+				</span>
+				{children ? (
+					<div className="mt-1 text-body text-ink-muted [&>p]:text-body">
+						{children}
+					</div>
+				) : null}
+			</div>
+			<ArrowRight
+				className="mt-1 size-4 shrink-0 text-ink-muted group-hover:text-accent"
+				aria-hidden="true"
+			/>
 		</>
 	);
 
-	const className =
-		"group flex flex-col gap-1.5 rounded-md border border-hairline bg-surface p-4 transition-colors duration-fast ease-out-quart hover:border-control";
+	const className = "group flex items-start gap-3 py-4";
 
 	return external ? (
 		<a href={href} target="_blank" rel="noreferrer" className={className}>

@@ -111,6 +111,16 @@ export const OG_CARDS: Record<string, OgCard> = {
 		alt: "Local Operator Docs. Agent messages (Team Bridge). Use Agent messages to work with people and their agents in your Radient team, with clear privacy boundaries and an always-on receiver.",
 		source: "38b66df5a37f",
 	},
+	"/capabilities/voice-lock": {
+		file: "/og/capabilities-voice-lock.bd52fc36.png",
+		alt: "Local Operator Docs. Dictation and Voice Lock. Dictate a request, review the text and filter other speakers with Voice Lock. Learn when a voiceprint is optional and how to delete it.",
+		source: "bd52fc36e822",
+	},
+	"/capabilities/computer-use": {
+		file: "/og/capabilities-computer-use.1a8403bf.png",
+		alt: "Local Operator Docs. Local Operator Computer on Mac. Let Local Operator Computer use native Mac apps, check a Calendar event without changing it, block apps and take back control.",
+		source: "1a8403bf678b",
+	},
 	"/build/agents-and-teams": {
 		file: "/og/build-agents-and-teams.a12d5cc9.png",
 		alt: "Local Operator Docs. Supply teams, agents & system prompts. Register reusable agents and teams, write their instructions and system prompts, share them through the Agent Hub, and name a team, profile or agent when you run.",

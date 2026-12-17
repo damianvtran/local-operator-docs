@@ -18,19 +18,23 @@ import { VersionChip } from "./version-chip";
 export function TopBar({ groups }: { groups: SidebarGroup[] }) {
 	return (
 		<header className="sticky top-0 z-40 border-b border-hairline bg-canvas">
-			<div className="mx-auto flex h-[var(--header-height)] w-full max-w-[96rem] items-center gap-3 px-4">
+			<div className="mx-auto flex h-[var(--header-height)] w-full max-w-[96rem] items-center gap-1 px-2 sm:gap-3 sm:px-4">
 				<MobileNav groups={groups} />
 				<Link
 					href="/"
-					className="flex items-center gap-2 rounded-sm"
+					className="flex items-center gap-1.5 rounded-sm sm:gap-2"
 					aria-label="Local Operator home"
 				>
-					<LogoMark className="size-6 text-ink" />
-					<span className="text-body font-semibold text-ink">{SITE.name}</span>
-					<span className="text-body text-ink-dim">Docs</span>
+					<LogoMark className="size-6 shrink-0 text-ink max-[370px]:hidden" />
+					<span className="text-body font-semibold whitespace-nowrap text-ink sm:text-heading">
+						{SITE.name}
+					</span>
+					<span className="text-body text-ink-muted max-[370px]:sr-only">
+						Docs
+					</span>
 				</Link>
 
-				<div className="ml-auto flex items-center gap-2">
+				<div className="ml-auto flex items-center sm:gap-2">
 					<VersionChip initial={buildVersions().backend} />
 					<SearchTrigger />
 					<ThemeToggle />

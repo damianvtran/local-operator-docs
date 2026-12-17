@@ -18,14 +18,14 @@ export function Pager({
 	return (
 		<nav
 			aria-label="Pagination"
-			className="mt-16 grid gap-4 border-t border-hairline pt-6 sm:grid-cols-2"
+			className="mt-16 grid grid-cols-2 gap-4 border-t border-hairline pt-6"
 		>
 			{prev ? (
 				<Link
 					href={prev.href}
-					className="group flex flex-col gap-1 rounded-md border border-hairline p-4 transition-colors duration-fast ease-out-quart hover:border-control"
+					className="group flex flex-col gap-1 py-2 transition-colors duration-fast ease-out-quart hover:underline underline-offset-4"
 				>
-					<span className="flex items-center gap-1 text-meta text-ink-dim">
+					<span className="flex items-center gap-1 text-body-sm text-ink-muted">
 						<ChevronLeft className="size-3.5" aria-hidden="true" /> Previous
 					</span>
 					<span className="text-body text-ink">
@@ -38,9 +38,9 @@ export function Pager({
 			{next ? (
 				<Link
 					href={next.href}
-					className="group flex flex-col gap-1 rounded-md border border-hairline p-4 text-right transition-colors duration-fast ease-out-quart hover:border-control sm:items-end"
+					className="group flex flex-col gap-1 py-2 items-end text-right transition-colors duration-fast ease-out-quart hover:underline underline-offset-4"
 				>
-					<span className="flex items-center gap-1 text-meta text-ink-dim">
+					<span className="flex items-center gap-1 text-body-sm text-ink-muted">
 						Next <ChevronRight className="size-3.5" aria-hidden="true" />
 					</span>
 					<span className="text-body text-ink">

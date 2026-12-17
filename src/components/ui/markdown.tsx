@@ -69,7 +69,11 @@ function HeadingShell({
 
 export function MarkdownH1({ children, id }: HeadingProps) {
 	return (
-		<HeadingShell level={1} id={id} className="text-display text-ink">
+		<HeadingShell
+			level={1}
+			id={id}
+			className="text-display text-balance text-ink"
+		>
 			{children}
 		</HeadingShell>
 	);
@@ -80,7 +84,7 @@ export function MarkdownH2({ children, id }: HeadingProps) {
 		<HeadingShell
 			level={2}
 			id={id}
-			className="border-b border-hairline pb-3 text-title text-ink"
+			className="text-title text-balance text-ink"
 		>
 			{children}
 		</HeadingShell>
@@ -104,7 +108,7 @@ export function MarkdownH4({ children, id }: HeadingProps) {
 }
 
 export function MarkdownP({ children }: { children: ReactNode }) {
-	return <p className="text-body text-ink-muted">{children}</p>;
+	return <p className="text-prose text-ink-muted">{children}</p>;
 }
 
 export function MarkdownBlockquote({ children }: { children: ReactNode }) {
@@ -125,7 +129,7 @@ export function MarkdownList({
 	isOrdered?: boolean;
 }) {
 	const shared =
-		"ml-6 list-outside space-y-1.5 text-body text-ink-muted marker:text-ink-dim";
+		"ml-6 list-outside space-y-2 text-prose text-ink-muted marker:text-ink-dim";
 	const nesting = "[&_ul]:mt-2 [&_ul]:ml-6 [&_ol]:mt-2 [&_ol]:ml-6";
 	if (isOrdered) {
 		return (

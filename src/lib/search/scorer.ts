@@ -169,9 +169,14 @@ export function scoreEntry(
 		}
 	}
 
-	// Mild length normalisation for the big free-text fields only.
+	// A section inherits its page title. When the title alone matched,
+	// normalizing by unrelated body length would send the reader to the
+	// shortest section instead of the top of the guide.
 	const bulk = entry.tokens.text.length + entry.tokens.code.length;
-	if (bulk > 0) {
+	if (
+		bulk > 0 &&
+		(matchedTokensByField.has("text") || matchedTokensByField.has("code"))
+	) {
 		score *= 1 / (1 + Math.log2(1 + bulk / 128) * 0.2);
 	}
 
