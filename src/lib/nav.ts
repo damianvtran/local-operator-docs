@@ -115,6 +115,16 @@ export const NAV: NavGroup[] = [
 				title: "Agent messages",
 				slug: "capabilities/team-bridge",
 			},
+			{
+				id: "voice-lock",
+				title: "Dictation & Voice Lock",
+				slug: "capabilities/voice-lock",
+			},
+			{
+				id: "computer-use",
+				title: "Computer use on Mac",
+				slug: "capabilities/computer-use",
+			},
 		],
 	},
 	{

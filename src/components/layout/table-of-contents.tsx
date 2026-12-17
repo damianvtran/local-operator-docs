@@ -48,9 +48,7 @@ export function TableOfContents({ entries }: { entries: TocEntry[] }) {
 			aria-label="On this page"
 			className="sticky top-[calc(var(--header-height)_+_2rem)] hidden max-h-[calc(100dvh_-_var(--header-height)_-_4rem)] w-[var(--container-toc)] shrink-0 self-start overflow-y-auto pb-10 xl:block"
 		>
-			<h2 className="mb-2 text-meta font-semibold uppercase tracking-wider text-ink-dim">
-				On this page
-			</h2>
+			<h2 className="mb-2 text-body font-semibold text-ink">On this page</h2>
 			<ul className="space-y-0.5 border-l border-hairline">
 				{entries.map((entry) => {
 					const active = entry.id === activeId;

@@ -75,6 +75,16 @@ You stay in control of the pace:
 - The composer's pickers switch the model and the reasoning effort without
   leaving the conversation.
 
+## Dictate a request or use a Mac app
+
+Choose **Start recording** in the composer, say your request, then choose
+**Insert transcript** to review it before sending. [Voice Lock](/capabilities/voice-lock)
+can filter other speakers out of the text. Enrolling your voice is optional.
+
+For a task in a native app, such as checking the time of a Calendar event,
+[set up Local Operator Computer](/capabilities/computer-use) separately. It
+uses Mac permissions whether you type or dictate the request.
+
 ## The tool trace
 
 Every tool call leaves a row in the transcript — no invisible action. Rows

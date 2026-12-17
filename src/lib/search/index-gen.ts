@@ -24,6 +24,7 @@ function makeEntry(args: {
 	url: string;
 	kind: "page" | "section";
 	title: string;
+	aliases?: string[];
 	heading: string;
 	breadcrumb: string;
 	text: string;
@@ -31,7 +32,12 @@ function makeEntry(args: {
 	draft: boolean;
 }): SearchEntry {
 	const tokens: Record<EntryField, string[]> = {
-		title: tokenizeText(args.title),
+		// Alternate names (e.g. STT) belong to the guide, not every section in
+		// it. Keep them out of display strings, snippets and heading anchors.
+		title: [
+			...tokenizeText(args.title),
+			...(args.aliases ?? []).flatMap(tokenizeText),
+		],
 		heading: tokenizeText(args.heading),
 		breadcrumb: tokenizeText(args.breadcrumb),
 		text: tokenizeText(args.text),
@@ -86,6 +92,7 @@ export function buildSearchIndex(): SearchIndex {
 				url: page.href,
 				kind: "page",
 				title: page.title,
+				aliases: page.frontmatter.tags,
 				heading: "",
 				breadcrumb,
 				text: pageText,

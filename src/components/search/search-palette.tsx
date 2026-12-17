@@ -379,7 +379,7 @@ export function SearchPalette({
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent
-				className="top-[12vh] p-0"
+				className="lo-sheen top-[12vh] p-0"
 				aria-describedby={undefined}
 				onCloseAutoFocus={(event) => {
 					// Radix restores focus to a DialogTrigger; there is none here
@@ -408,7 +408,7 @@ export function SearchPalette({
 							flat.length > 0 ? `palette-row-${selected}` : undefined
 						}
 						aria-label="Search the docs"
-						className="h-11 w-full bg-transparent text-body text-ink placeholder:text-ink-disabled"
+						className="h-11 w-full bg-transparent text-prose text-ink placeholder:text-ink-dim"
 					/>
 					<Kbd className="shrink-0">esc</Kbd>
 				</div>

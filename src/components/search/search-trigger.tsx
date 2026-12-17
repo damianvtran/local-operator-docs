@@ -37,11 +37,11 @@ export function SearchTrigger() {
 				type="button"
 				data-search-trigger
 				onClick={openPalette}
-				className="hidden h-9 w-56 items-center gap-2 rounded-sm border border-hairline bg-surface px-3 text-body-sm text-ink-dim transition-colors duration-fast ease-out-quart hover:border-control hover:text-ink sm:flex"
+				className="lo-sheen hidden h-9 w-44 items-center gap-2 rounded-md border border-hairline bg-surface px-3 text-body text-ink-muted md:w-56 lg:w-72 transition-colors duration-fast ease-out-quart hover:border-control hover:text-ink sm:flex"
 				aria-label="Search docs"
 			>
 				<Search className="size-3.5" aria-hidden="true" />
-				<span>Search</span>
+				<span>Search docs</span>
 				{/*
 				 * The cap keeps the page ground (`bg-canvas`), the one documented
 				 * difference from the shared style: this field is the site's only
@@ -55,7 +55,7 @@ export function SearchTrigger() {
 				data-search-trigger
 				onClick={openPalette}
 				aria-label="Search docs"
-				className="inline-flex size-9 items-center justify-center rounded-sm text-ink-muted transition-colors duration-fast hover:bg-surface hover:text-ink sm:hidden"
+				className="inline-flex size-11 items-center justify-center rounded-sm text-ink-muted transition-colors duration-fast hover:bg-surface hover:text-ink sm:hidden"
 			>
 				<Search className="size-4" aria-hidden="true" />
 			</button>

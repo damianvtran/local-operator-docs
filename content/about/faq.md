@@ -11,19 +11,28 @@ guide that goes deeper.
 
 ## Does my data leave my machine?
 
-Most of it never does. Sessions, files, credentials and configuration stay
-in `~/.local-operator/` on your computer, and commands run locally. Two
-things can go out, both by design: model requests (to the provider you chose)
-and web search / `web_fetch`, which are on by default and can be switched off
-(`lop search off`, `lop fetch set enabled off`). With a local model and
-search off, no prompt leaves the machine.
+Commands run on your computer. A cloud model receives the parts of your task
+it needs, and tools such as web search can send requests outside your machine.
+Dictation sends audio to a speech service even if your chat model runs locally.
+For Radient batch dictation, the full recording goes to ElevenLabs before any
+speaker filtering, so nearby voices can be included.
+
+## Does Local Operator save a voiceprint?
+
+Only if you explicitly enroll in **My voice only**. Installation, ordinary
+dictation and **First speaker** don’t create a saved voiceprint. [Voice Lock](/capabilities/voice-lock)
+explains how to opt in, turn filtering off or delete your profile.
 
 ## Do I need a cloud account to use it?
 
-No. The runtime never asks you to create an account. You *do* sign in to a
-model provider — a subscription login or an API key — or point it at a local
-model. A Radient account only comes in if you want to publish to the
-[Agent Hub](/capabilities/agent-hub) or share within a team.
+No. You can run a local model or connect your own model provider. Some features
+need a Radient account, including publishing to the [Agent Hub](/capabilities/agent-hub)
+and enrolling in My voice only.
+
+## Can a voice command give an agent access to my Mac?
+
+No. You grant [Local Operator Computer](/capabilities/computer-use) access in
+macOS settings. Voice Lock filters dictation; it doesn’t authenticate you.
 
 ## Which models can I use?
 
@@ -46,7 +55,7 @@ API usage — and local models cost nothing beyond your hardware.
 ## Does it work offline?
 
 With a local model, yes: sessions, files, commands and the interface all
-work without a network. Cloud models, web search and `web_fetch` need
+work without a network. Cloud models, speech services, web search and `web_fetch` need
 connectivity.
 
 ## Is my code sent anywhere?
@@ -55,7 +64,7 @@ Only when a cloud model needs to see it. The agent reads and edits files on
 your machine, and when a piece of content is part of the conversation it
 travels to your provider the way any prompt would. Approvals gate the
 actions, and every tool call leaves a receipt — so it is visible what was
-read and when. With a local model, nothing is sent anywhere.
+read and when. A local model processes its prompts on your machine.
 
 ## Which platforms does it run on?
 

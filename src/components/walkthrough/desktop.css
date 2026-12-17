@@ -1,0 +1,136 @@
+/* Reflow the real app's three panes into a single session on a phone.
+   All three stages reserve the same workspace so playback never moves the
+   controls or shifts a guide link under the reader's pointer. */
+.walkthrough-steps[data-kind="desktop"] {
+	max-width: 28rem;
+	min-width: min(16rem, 100%);
+	padding-block: 0;
+}
+.sample-desktop {
+	grid-template-columns: minmax(0, 1fr);
+	padding: 0 0.5rem 0.5rem;
+	border-top: 1px solid var(--color-hairline);
+	pointer-events: none;
+}
+.sample-sidebar,
+.sample-overview {
+	display: none;
+}
+.sample-workspace {
+	grid-template-columns: minmax(0, 1fr);
+	min-height: clamp(27rem, calc(100svh - 18rem), 56rem);
+}
+.sample-table > span {
+	padding-block: 0.5rem;
+	border-bottom: 1px solid var(--color-hairline);
+}
+.sample-table > span:not(:first-child) {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+}
+.sample-plot {
+	height: clamp(5rem, calc(100svh - 46rem), 15rem);
+	margin-top: 1.25rem;
+}
+.sample-desktop :is(.sample-sidebar, .sample-overview) span {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+.sample-desktop :is(.sample-sidebar, .sample-overview) svg {
+	width: 1rem;
+	height: 1rem;
+	flex-shrink: 0;
+}
+/* At 720px tall the full navigation stack pushed the composer below
+   the fold. Tighten only the noninteractive illustration's sidebar. */
+@media (max-height: 48rem) {
+	.sample-desktop .sample-sidebar {
+		gap: 0.5rem;
+	}
+	.sample-sidebar > div {
+		gap: 0.5rem;
+	}
+}
+@container (max-width: 40rem) {
+	.walkthrough-steps[data-kind="desktop"] {
+		order: 1;
+		min-width: 100%;
+		padding: 0 0 0.5rem;
+	}
+	.sample-workspace {
+		min-height: 34rem;
+	}
+	.sample-plot {
+		height: 5rem;
+	}
+}
+@container (min-width: 46rem) {
+	.sample-desktop {
+		grid-template-columns: max(11rem, 16%) minmax(0, 1fr);
+	}
+	.sample-sidebar {
+		display: flex;
+	}
+	.sample-workspace {
+		padding: 0.75rem 1rem;
+	}
+}
+@container (min-width: 64rem) {
+	.sample-workspace {
+		grid-template-columns: minmax(0, 1fr) max(11rem, 19%);
+	}
+	.sample-overview {
+		display: flex;
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.walkthrough:not([data-motion="still"]) .sample-desktop {
+		&[data-stage="request"] .sample-request {
+			animation: arrive 520ms var(--ease-out-quart) both;
+		}
+		.sample-file {
+			animation: arrive 420ms 1.2s both;
+		}
+		&[data-stage="tools"] {
+			.sample-read {
+				animation: arrive 400ms both;
+			}
+			.sample-group {
+				animation: arrive 420ms 2s both;
+			}
+		}
+		.sample-table > span {
+			animation: arrive 420ms 700ms both;
+		}
+		.sample-table > span:nth-child(2) {
+			animation-delay: 1s;
+		}
+		.sample-table > span:nth-child(3) {
+			animation-delay: 1.3s;
+		}
+		.sample-table > span:nth-child(4) {
+			animation-delay: 1.6s;
+		}
+		.sample-results {
+			animation: arrive 400ms both;
+		}
+		.sample-bar {
+			animation: grow-bar 850ms var(--ease-out-quart) 300ms both;
+		}
+		.sample-count {
+			animation: arrive 360ms 1.2s both;
+		}
+		.sample-answer {
+			animation: arrive 500ms 1.7s both;
+		}
+	}
+}
+@keyframes grow-bar {
+	from {
+		transform: scaleY(0);
+	}
+	to {
+		transform: scaleY(1);
+	}
+}

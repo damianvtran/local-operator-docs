@@ -15,6 +15,7 @@ import { Figure } from "@/components/ui/figure";
 import { Kbd } from "@/components/ui/kbd";
 import { markdownComponents } from "@/components/ui/markdown";
 import { Step, Steps } from "@/components/ui/steps";
+import { Walkthrough } from "@/components/walkthrough";
 import type { TocEntry } from "@/lib/headings";
 import { assignHeadingIds } from "@/lib/headings";
 
@@ -186,6 +187,12 @@ export const markdocConfig: Config = {
 		},
 		kbd: { render: "Kbd" },
 		command: { render: "CommandChip" },
+		walkthrough: {
+			render: "Walkthrough",
+			attributes: {
+				kind: { type: String, required: true, matches: ["voice", "computer"] },
+			},
+		},
 		diagram: {
 			render: "Diagram",
 			attributes: {
@@ -216,6 +223,7 @@ export const markdocComponents = {
 	Kbd,
 	CommandChip,
 	Diagram,
+	Walkthrough,
 };
 
 /** Transforms a validated page's AST into renderable content. */

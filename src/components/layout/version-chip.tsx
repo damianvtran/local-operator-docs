@@ -25,7 +25,7 @@ export function VersionChip({ initial }: { initial: string }) {
 			target="_blank"
 			rel="noreferrer"
 			className={cn(
-				"hidden items-center rounded-sm border border-hairline px-2 font-mono text-mono-sm text-ink-dim transition-colors duration-fast hover:border-control hover:text-ink sm:inline-flex",
+				"hidden items-center rounded-sm border border-hairline px-2 font-mono text-mono-sm text-ink-dim transition-colors duration-fast hover:border-control hover:text-ink md:inline-flex",
 				/*
 				 * `h-9` is the top bar's control height, not a per-control choice: the
 				 * search field beside it and the theme/GitHub buttons are all 36px, so

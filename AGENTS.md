@@ -21,7 +21,7 @@ gates run. Read it before changing anything structural.
 | `content/**/*.md` | Every page, as Markdoc markdown with frontmatter. The only place prose is written. |
 | `src/lib/nav.ts` | The single navigation registry: every page's id, sidebar label and slug, grouped in display order. |
 | `src/lib/content.ts` | The loader: `content/` × `nav.ts`, validated — the build **fails** when the two disagree (unregistered file, wrong `section`, wrong `order`, duplicate slug). |
-| `src/lib/markdoc-config.ts` | Markdoc schema + component map: the custom tags (`figure`, `diagram`, `callout`, `steps`, `tabs`, `cards`, `columns`, `kbd`, `command`) and how markdown nodes render. |
+| `src/lib/markdoc-config.ts` | Markdoc schema + component map: the custom tags (`figure`, `diagram`, `callout`, `steps`, `tabs`, `cards`, `columns`, `kbd`, `command`, `walkthrough`) and how markdown nodes render. |
 | `src/lib/site.ts` | The facts every surface shares: name, URL, GitHub links, install command, social-card path, fallback versions. |
 | `src/lib/structured-data.ts` | The JSON-LD builders (WebSite / SoftwareApplication / TechArticle / BreadcrumbList). |
 | `src/lib/versions.ts`, `src/lib/built-versions.ts`, `src/lib/use-version-refresh.ts` | The version pipeline (see "Versions" below). |
@@ -47,10 +47,10 @@ and format (not ESLint/Prettier); **Geist Mono** via `next/font`.
 
 1. Create `content/<group>/<slug>.md` with frontmatter:
    - `description` (required — one sentence, ~120–160 chars; it becomes the
-     meta description, the palette snippet and the home tile copy);
+     meta description, the palette snippet and the social card copy);
    - `section` (required — must equal the nav group id, e.g. `get-started`);
    - `order` (required — must equal the item's 1-based position in the group);
-   - optional: `title` (defaults to the page's first H1), `tags`,
+   - optional: `title` (defaults to the page's first H1), `tags` (search aliases for the page, not its sections),
      `draft: true`.
 2. Register the item in `src/lib/nav.ts` — same slug, same group, in position.
 3. That's all. Sidebar, pager, breadcrumbs, sitemap, `llms.txt`,
@@ -66,7 +66,7 @@ the sidebar, footer and home page read the registry, never a hardcoded list.
   from the home page as a preview; **excluded** from the sidebar, pager,
   sitemap, `llms.txt` and `llms-full.txt`.
 - A registry entry with no content file → "Planned": shown on the home page
-  as a non-link tile, nowhere else, and it 404s nowhere because it never
+  as a non-link entry, nowhere else, and it 404s nowhere because it never
   links.
 
 **Writing rules the tests enforce** (`tests/semantic-structure.test.ts`):
@@ -128,8 +128,12 @@ previous deployment stays live.
   scrolls inside the column (`ScrollRegion` for tables). The alignment rule
   is enforced in `tests/figure-alignment.test.ts` (figures, diagrams, and the
   other content components), on the rendered markup.
-- **The home page** is banded marketing (full-width containers by design):
-  the hero figure spans its band, aligned with the tile grids below it.
+- **The home page** pairs common tasks with an illustrated example, then
+  groups the remaining guides by section without repeating promoted links.
+- **Walkthroughs** are illustrative, not screenshots. Use a self-closing
+  `{% walkthrough kind="voice" /%}` or `{% walkthrough kind="computer" /%}`.
+  Use only sample content, never request device permissions, and preserve
+  manual steps, pause/replay and reduced-motion behavior.
 
 ## Screenshots
 
@@ -143,11 +147,9 @@ previous deployment stays live.
   (`scripts/capture-evidence.mjs`; `--use-mock-keychain`, throwaway profile),
   or the headless-Electron driver (`docs/agent-driver.md` there). Never a
   hand-drawn mock — if a scene does not exist as a story, add one there first.
-- **The home hero** is captured at 1680×1080 CSS pixels with a 2× device scale
-  factor → a 3360×2160 WebP pair (light + dark). If the aspect changes, update
-  the `Figure` `width`/`height` reservations on the home page in the same
-  commit — they exist so the above-the-fold image does not shift the page on
-  load.
+- **The home walkthrough** shows a sample desktop session, not a feature
+  landing page. The historical 3360×2160 light/dark `team-run-hero` captures
+  in `public/shots/ui` are reference material, not animation frames.
 - Captures must leave nothing running and nothing on screen (headless, reaped);
   temp profiles belong outside the repo.
 

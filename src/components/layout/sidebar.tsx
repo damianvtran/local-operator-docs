@@ -29,7 +29,7 @@ function Group({ group, pathname }: { group: SidebarGroup; pathname: string }) {
 					onClick={() => setOpen((value) => !value)}
 					aria-expanded={open}
 					aria-controls={contentId}
-					className="flex w-full items-center justify-between rounded-sm px-2 py-1.5 text-meta font-semibold uppercase tracking-wider text-ink-dim transition-colors duration-fast hover:text-ink"
+					className="flex w-full items-center justify-between rounded-sm px-2 py-1.5 text-body font-semibold text-ink transition-colors duration-fast hover:text-ink"
 				>
 					{group.title}
 					<ChevronDown
@@ -51,7 +51,7 @@ function Group({ group, pathname }: { group: SidebarGroup; pathname: string }) {
 								href={item.href}
 								aria-current={active ? "page" : undefined}
 								className={cn(
-									"block rounded-sm border-l-2 py-1.5 pl-3 pr-2 text-body-sm transition-colors duration-fast ease-out-quart",
+									"block rounded-sm border-l-2 py-1.5 pl-3 pr-2 text-body max-lg:py-3 transition-colors duration-fast ease-out-quart",
 									active
 										? "border-accent bg-surface font-medium text-ink"
 										: "border-transparent text-ink-muted hover:bg-surface hover:text-ink",
