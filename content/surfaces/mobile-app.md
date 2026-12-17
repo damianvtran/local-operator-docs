@@ -16,8 +16,7 @@ any tunnel or URL you run yourself plus the relay password.
 {% callout type="note" %}
 **Check your version.** The phone microphone instructions below apply to
 [Mobile 0.2.6](https://github.com/damianvtran/local-operator-mobile/tree/v0.2.6)
-paired with Local Operator 0.126.5 or later. The iOS 0.2.6 update is still
-awaiting App Store review.
+or later paired with Local Operator 0.126.5 or later.
 {% /callout %}
 
 {% figure src="/shots/mobile-app/welcome-light.png" alt="The app's first-launch screen: 'Your agent runs on your computer.' above a Sign in with Radient button, with Set up your own tunnel beneath it." caption="First launch: sign in with Radient, or set up your own tunnel." /%}
