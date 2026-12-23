@@ -73,8 +73,10 @@ of them read the same local session store.
 - **Not a model.** It does not ship weights and does not charge for model
   use — you bring a provider or a local model, and you pay that provider
   directly.
-- **Not autopilot.** Read-only tools run on their own, but anything that
-  writes files or runs commands asks first until you decide otherwise.
+- **Not autopilot unless you choose it.** On a new install, requests you type
+  run without asking, but scheduled runs and replies to a teammate's message
+  wait for you until you choose Auto. In Ask mode, every write and command
+  shows the exact command and waits.
 - **Not only for code.** The same agent does research, file work, data
   cleanup and scheduled jobs — coding is just where it starts.
 

@@ -31,8 +31,9 @@ So what leaves the box? Only what you would expect:
   sessions, and no account to create before your first prompt.
 
 The same principle shapes the safety model: read-only tools run
-automatically, writes and commands ask first with the exact command shown,
-and every action leaves a receipt in the transcript.
+automatically, writes and commands follow the approval mode you choose (Ask
+shows the exact command and waits; Auto runs it), and every action leaves a
+receipt in the transcript.
 
 ## One runtime, every surface
 

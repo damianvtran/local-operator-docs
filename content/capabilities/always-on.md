@@ -53,9 +53,11 @@ The honest details:
 - **A fire that cannot be delivered is owed, not lost.** It is recorded and
   retried with backoff, and `lop wake status` (and the TUI's wake panel)
   shows what is owed.
-- **Unattended turns respect approvals.** If a wake fires while you are away
-  and a tool needs approval, the turn waits at the prompt until you answer —
-  from the phone or `/resume`. Turning on `/approvals auto` (or `--yolo`) is
+- **Unattended turns respect approvals.** A scheduled or monitor run asks
+  before it writes or runs a command, even on a new install where requests you
+  type run without asking. If it needs approval while you are away, the turn
+  waits at the prompt until you answer — from the phone or `/resume`.
+  Choosing Auto yourself (`/approvals auto`, a saved default, or `--yolo`) is
   how you opt into unattended execution.
 
 ## Notifications when you are elsewhere

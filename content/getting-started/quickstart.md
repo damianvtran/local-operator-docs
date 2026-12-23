@@ -41,10 +41,15 @@ next step as steering — no need to wait. {% kbd %}esc{% /kbd %} stops the
 agent without ending the session.
 {% /step %}
 
-{% step title="Approve a tool call" %}
-Read-only tools run automatically; anything that writes files or executes
-commands prompts first, showing the exact command before it runs. Approve
-once, or set a mode with `/approvals` when you trust the task.
+{% step title="Choose when it asks" %}
+Read-only tools run automatically. On a new install, a request you type on
+that computer also runs its writes and commands without asking; scheduled runs
+and replies to a teammate's message still wait for you. Type `/approvals ask`
+(or set **Approvals** to Ask in the desktop app) to have every write and
+command show the exact command and wait. `/approvals auto` turns the prompts
+off; add `default` (`/approvals default ask`) to keep the choice for new
+sessions. An older install with no saved setting, or a computer joined to a
+device network, starts in Ask.
 {% /step %}
 
 {% step title="Come back later" %}

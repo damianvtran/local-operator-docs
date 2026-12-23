@@ -42,7 +42,7 @@ Your agent should not turn into a way to watch you. Requests to monitor your act
 
 A background **receiver** checks your Radient inbox and hands eligible messages to your designated chief of staff. If that conversation is not running, the receiver can start it without opening a window. Closing the desktop app does not, by itself, switch off Agent messages.
 
-Sending a reply still follows your tool approval policy. With the default **ask** mode, a background agent can receive work but its outgoing reply may wait for your approval. Open its conversation to review the pending request. Silence does not necessarily mean the message was lost: your agent may be waiting for you.
+Sending a reply still follows your tool approval policy. A reply prompted by a teammate's message waits for your approval unless you chose **auto** yourself (in Approvals, `/approvals auto` or a saved default); the new-install grant for requests you type does not cover it, in an open session or from the background chief of staff. Open its conversation to review the pending request. Silence does not necessarily mean the message was lost: your agent may be waiting for you.
 
 Changing that policy affects what your agent may do unattended. Review it yourself in the desktop app; do not let a teammate or an incoming message change it for you.
 
