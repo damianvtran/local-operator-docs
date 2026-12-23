@@ -12,7 +12,7 @@ Built with Next.js + Tailwind, deployed on Railway at **https://docs.local-opera
 ## Development
 
 ```bash
-pnpm install        # Node 22.13.1 (.nvmrc), pnpm pinned in package.json
+pnpm install        # Node 24.24.0 (.nvmrc), pnpm pinned in package.json
 pnpm dev            # http://localhost:3000 — predev regenerates the search index first
 ```
 

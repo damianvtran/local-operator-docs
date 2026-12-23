@@ -25,7 +25,7 @@ import { parseStarCount, starsFromGitHub } from "./stars";
  * Only a valid count replaces the one on screen (`parseStarCount`); unlike
  * versions it may be LOWER — an unstar is real data, not a regression.
  *
- * CSP: this site sends no Content-Security-Policy (next.config.ts sets no
+ * CSP: this site sends no Content-Security-Policy (next.config.mjs sets no
  * headers), and the version hook already calls api.github.com from the
  * browser, so no policy changes with this.
  */
