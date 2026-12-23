@@ -8,3 +8,7 @@ allowBuilds:
   esbuild: true
   sharp: true
   unrs-resolver: true
+# next 15 pins postcss 8.4.31 exactly, which is below the fix for its published
+# advisories. Remove this once next asks for 8.5.18 or later itself.
+overrides:
+  "postcss@<8.5.18": 8.5.31
