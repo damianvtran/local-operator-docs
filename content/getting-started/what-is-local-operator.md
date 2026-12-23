@@ -10,7 +10,7 @@ Local Operator is an agent runtime that runs on **your machine**. You hand it
 a task the way you would to someone sitting at your desk — *sort this folder*,
 *find what broke in last night's build*, *pull the numbers out of these
 invoices* — and it works: running commands, editing files, reading the web,
-asking for approval before anything risky.
+and, in Ask mode, asking for approval before it writes or runs a command.
 
 It is open source (MIT), and it does not need a cloud account. Your sessions,
 credentials and configuration live in `~/.local-operator/` on your computer,
@@ -21,7 +21,8 @@ and model calls go to whichever provider you signed in to.
 One install is one pool of sessions, and several front ends drive it:
 
 - **Terminal.** `lop` opens a full-screen TUI: streaming transcripts,
-  expandable tool cards, an approval prompt before anything writes.
+  expandable tool cards, and in Ask mode an approval prompt before anything
+  writes.
 - **Desktop app.** A window for the same work — chat with a live Overview
   card and docked Right Canvas, projects, schedules, a browser, and the Agent
   hub.
@@ -73,7 +74,7 @@ of them read the same local session store.
 - **Not a model.** It does not ship weights and does not charge for model
   use — you bring a provider or a local model, and you pay that provider
   directly.
-- **Not autopilot unless you choose it.** On a new install, requests you type
+- **Autopilot only when you choose it.** On a new install, requests you type
   run without asking, but scheduled runs and replies to a teammate's message
   wait for you until you choose Auto. In Ask mode, every write and command
   shows the exact command and waits.
