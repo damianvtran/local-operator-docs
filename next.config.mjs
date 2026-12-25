@@ -15,6 +15,20 @@ const nextConfig = {
 	outputFileTracingIncludes: {
 		"/**": ["./content/**/*.md"],
 	},
+	// Public beacon path `/api/_t/pv` is mapped to `/api/t/pv` because Next's
+	// App Router treats `_`-prefixed directories (`_t`) as private folders and
+	// excludes them from routing entirely (measured on `next build` + `next
+	// start`: `/api/_t/pv` fell through to the docs `[...slug]` 404). A route
+	// group `(_t)` would remove the segment from the URL instead. `beforeFiles`
+	// runs ahead of the `(docs)/[...slug]` catch-all page while preserving POST
+	// method, body and headers, and needs no middleware on page requests.
+	async rewrites() {
+		return {
+			beforeFiles: [{ source: "/api/_t/pv", destination: "/api/t/pv" }],
+			afterFiles: [],
+			fallback: [],
+		};
+	},
 };
 
 export default nextConfig;

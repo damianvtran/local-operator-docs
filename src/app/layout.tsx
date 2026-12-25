@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { FirstPartyPageview } from "@/components/first-party-pageview";
 import { Footer } from "@/components/layout/footer";
 import { TopBar } from "@/components/layout/top-bar";
 import { SearchProvider } from "@/components/search/search-provider";
@@ -120,6 +121,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 				<script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
 			</head>
 			<body className="min-h-dvh bg-canvas font-sans text-body text-ink antialiased">
+				<FirstPartyPageview />
 				<a href="#main" className="lo-skip-link">
 					Skip to content
 				</a>
