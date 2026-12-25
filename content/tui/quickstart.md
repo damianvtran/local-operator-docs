@@ -134,15 +134,19 @@ The setting is stored under the top-level `language` key in `config.yml`
    # Typed at the TUI composer prompt (/lang works the same way):
    /language fr
    /language zh-CN
-   /language ar
-   /language uk
+   /language ur
    /language auto
    ```
 
    Values are checked against `auto` plus the shipped locales: a tag that is
    unrecognized — or recognized but not yet shipped in your build — is refused
-   with a list of accepted values and leaves your setting unchanged. The
-   success receipt prints in the new language.
+   and leaves your setting unchanged. The TUI refusal notice reads
+   `unknown language <value> — press space to list values`: it points you to
+   press `space` to browse the accepted values in the picker rather than
+   printing that list inline. (The phone slash sheet has no picker, so its
+   refusal prints the inline list instead: `unknown language <value> — available:
+   …`.) The success receipt prints in the new language. `ar`, `ko`, `pt` and
+   `uk` become selectable in `/language` once enabled in `shipped.json`.
 
 3. **`config.yml` directly.** Set the top-level key to `auto` or a language tag
    and save:

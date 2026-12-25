@@ -286,6 +286,51 @@ describe("i18n docs locale contract", () => {
 		}
 	});
 
+	it("keeps /language examples on shipped tags and refusal copy accurate", () => {
+		const page = pagesBySlug().get("tui/quickstart");
+		expect(page).toBeDefined();
+		if (!page) return;
+
+		// Fenced examples must succeed on current builds. Widen this list only
+		// as locales join data/shipped.json (core's `language_options()` value
+		// space for /language is `auto` plus shipped tags).
+		const runnableValues = new Set([
+			"auto",
+			"en",
+			"fr",
+			"es",
+			"zh-CN",
+			"ru",
+			"vi",
+			"ur",
+			"hi",
+		]);
+		const exampleValues: string[] = [];
+		const collect = (node: Node): void => {
+			if (node.type === "fence") {
+				for (const line of String(node.attributes.content ?? "").split("\n")) {
+					const match = /^\s*\/language\s+(\S+)\s*$/.exec(line);
+					if (match?.[1]) exampleValues.push(match[1]);
+				}
+			}
+			for (const child of node.children ?? []) collect(child);
+		};
+		for (const node of h2SectionChildren(page, "Language and locale")) {
+			collect(node);
+		}
+		expect(exampleValues.length).toBeGreaterThan(0);
+		for (const value of exampleValues) {
+			expect(
+				runnableValues.has(value),
+				`unshipped /language example ${value}`,
+			).toBe(true);
+		}
+
+		const section = h2SectionMarkdown(page, "Language and locale");
+		expect(section).toContain("press space to list values");
+		expect(section).toContain("available:");
+	});
+
 	it("keeps manual bidi control characters out of Markdown prose", () => {
 		// U+061C, U+200E, U+200F, U+202A–U+202E, U+2066–U+2069 — never paste raw
 		// invisible direction marks into docs copy; code spans/fences are exempt.

@@ -151,10 +151,11 @@ the desktop app and a TUI running on the same machine follow the same choice.
 
 - **Change it in Settings:** open **Settings** and choose **Interface language**
   (or run **Change interface language** from the command palette). Pick `auto`
-  or one of the shipped languages and save. Changes save to the backend and
-  apply live; you can also switch from a terminal with `/language fr` (or
-  `/language auto`) and the desktop app picks up the change from its config
-  stream. Surfaces without live refresh pick it up on reconnect or restart.
+  or one of the shipped languages — the choice saves immediately and applies
+  live. It writes the backend setting; you can also switch from a terminal with
+  `/language fr` (or `/language auto`) and the desktop app picks up the change
+  from its config stream. Surfaces without live refresh pick it up on reconnect
+  or restart.
 - **What `auto` does:** `auto` (the default) resolves in order through
   `LOP_LANG` (when set), your operating system's language preferences, and
   finally English — unless `config.yml` pins an explicit tag, which beats

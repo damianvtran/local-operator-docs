@@ -151,9 +151,12 @@ language preference once connected: backend state is authoritative.
   plural and formatting rules — rather than your next preference.
 - **Changing it from the phone:** `/language` works in the phone's slash sheet.
   Bare `/language` reports the current language and lists the accepted values
-  (`auto` plus the shipped locale tags), because the sheet has no argument
-  picker. `/language fr` or `/language auto` saves the shared backend setting
-  and replies with a receipt in the new language.
+  inline (`auto` plus the shipped locale tags), because the sheet has no
+  argument picker. `/language fr` or `/language auto` saves the shared backend
+  setting and replies with a receipt in the new language. An unrecognized or
+  not-yet-shipped value is refused with an inline list
+  (`unknown language <value> — available: …`), unlike the TUI's refusal, which
+  says `press space to list values` so you browse in its picker.
 - **Full RTL mirroring:** relay web pages mirror their layout right-to-left for
   Arabic (`ar`, العربية) and Urdu (`ur`, اردو) — `dir="rtl"`, logical layout
   properties and mirrored directional controls — while keeping code,
