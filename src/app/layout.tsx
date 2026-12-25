@@ -6,6 +6,7 @@ import { SearchProvider } from "@/components/search/search-provider";
 import { OG_CARD_DEFAULT, OG_CARD_SIZE } from "@/data/og-cards";
 import { getResolvedNav, getSidebarNav } from "@/lib/content";
 import { SITE } from "@/lib/site";
+import { SITE_ICONS } from "@/lib/site-icons";
 import { THEME_SCRIPT } from "@/lib/theme";
 import { monoFont } from "./fonts";
 import "./globals.css";
@@ -41,23 +42,12 @@ export const metadata: Metadata = {
 	 */
 	alternates: { canonical: "/" },
 	/*
-	 * The icon set, mirrored from the marketing site's own <head> (its
-	 * index.html is the source of these four sizes plus the shortcut and
-	 * apple links), and served from `public/` so there is ONE convention -
-	 * a second location (`src/app/favicon.ico`) would double up on the
-	 * emitted links. The files are the marketing set, copied byte-for-byte,
-	 * so the two sites show the same browser mark.
+	 * Served from `public/` so there is ONE convention - a second location
+	 * (`src/app/favicon.ico`) would double up on the emitted links. The
+	 * candidate selection constraints behind SITE_ICONS are documented in
+	 * `src/lib/site-icons.ts`.
 	 */
-	icons: {
-		icon: [
-			{ url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
-			{ url: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
-			{ url: "/favicon-192x192.png", type: "image/png", sizes: "192x192" },
-			{ url: "/favicon-512x512.png", type: "image/png", sizes: "512x512" },
-		],
-		shortcut: "/favicon.ico",
-		apple: [{ url: "/favicon-180x180.png", sizes: "180x180" }],
-	},
+	icons: SITE_ICONS,
 	manifest: "/manifest.json",
 	openGraph: {
 		title: SITE.title,
