@@ -28,7 +28,7 @@ gates run. Read it before changing anything structural.
 | `src/lib/stars.ts`, `src/lib/use-star-count.ts` | The top bar's GitHub star count — same pipeline as versions (see "Versions"). |
 | `src/lib/llms-full.ts` | The `/llms-full.txt` document builder. |
 | `src/lib/search/` | The search engine: tokenizer, scorer, snippets, synonyms. |
-| `src/app/` | App Router routes: `(docs)/[...slug]` content pages, `page.tsx` home, `llms.txt` + `llms-full.txt` + `raw/[...slug]` + `api/t/pv` (cookieless first-party pageview relay, public URL `/api/_t/pv` via `next.config.mjs` `beforeFiles` rewrite since `_`-folders are private) route handlers, `sitemap.ts`, `robots.ts`, `layout.tsx` (shell, metadata, pre-paint theme script, `<FirstPartyPageview />`). |
+| `src/app/` | App Router routes: `(docs)/[...slug]` content pages, `page.tsx` home, `llms.txt` + `llms-full.txt` + `raw/[...slug]` route handlers, `sitemap.ts`, `robots.ts`, `layout.tsx` (shell, metadata, pre-paint theme script). |
 | `src/components/` | `layout/` (top bar, sidebar, footer, TOC, pager, breadcrumbs, version chip), `ui/` (figure, code block, callout, …), `search/`, `diagrams/`, `theme/`. |
 | `scripts/` | `generate-search-index.ts`, `generate-versions.ts`, `generate-og-images.mjs`, `check-design-system.mjs`. |
 | `tests/` | Vitest: content/nav consistency, search, llms-full completeness, semantic structure (H1 + heading order), structured data, versions, figure alignment. |

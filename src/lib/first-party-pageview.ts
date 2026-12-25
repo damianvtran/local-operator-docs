@@ -1,23 +1,26 @@
 /**
- * Cookieless, first-party pageview counting for docs.local-operator.com.
+ * Cookieless pageview counting for docs.local-operator.com sent directly from
+ * the browser to our own API `https://api.radienthq.com/v1/telemetry/pageviews`.
  *
- * Visits are sent to our own Next.js route (`/api/_t/pv`), which stamps
- * `site: "local-operator-docs"` server-side and forwards to `agent-server`
- * in-cluster. Nothing is stored on the device: no cookies, `localStorage` or
- * `sessionStorage`, and query strings and hashes (which can carry `?code=`,
- * tokens or search terms) never leave the browser or route handler.
+ * Direct cross-origin transport (rather than a Next route relay) ensures
+ * `agent-server` resolves each visitor's real client IP through its Cloudflare
+ * edge extractor — an in-cluster relay would collapse all docs visitors onto
+ * the docs pod IPs for daily-salted unique-visitor hashing and rate limiting.
+ * `agent-server` CORS already allows `*` origins, `POST` and `Content-Type`,
+ * and its handler allowlists `https://docs.local-operator.com`.
  *
- * Pure helpers live here (like `src/lib/stars.ts`) so Vitest can exercise the
- * sanitizer, host gate, dedupe and transport fallback without a DOM or Next.
+ * `Content-Type: text/plain` is CORS-safelisted (no preflight `OPTIONS` round
+ * trip) and `credentials: "omit"` guarantees no cookies are ever sent to
+ * `api.radienthq.com` (and satisfies wildcard `Access-Control-Allow-Origin`).
+ * Query strings and hashes (`?code=`, tokens, search terms) never leave the
+ * browser. Pure helpers live here (like `src/lib/stars.ts`) so Vitest can
+ * exercise them without a DOM or Next.
  */
 
 export const DOCS_PAGEVIEW_SITE = "local-operator-docs" as const;
-export const DOCS_PAGEVIEW_ENDPOINT = "/api/_t/pv";
-export const MAX_BEACON_BODY_CHARS = 2048;
+export const DOCS_PAGEVIEW_ENDPOINT =
+	"https://api.radienthq.com/v1/telemetry/pageviews";
 export const MAX_BEACON_PATH_CHARS = 120;
-export const UPSTREAM_TIMEOUT_MS = 1500;
-export const DEFAULT_AGENT_SERVER_INTERNAL_URL =
-	"http://agent-server.radient.svc.cluster.local";
 
 // Filtered by code point rather than a regex character class so source files
 // and linters never carry raw C0/DEL control characters.
@@ -35,10 +38,9 @@ export interface DocsPageviewPayload {
 }
 
 /**
- * Normalizes a client- or request-supplied `path` down to a bare pathname:
- * must be a string starting with `/` (anything else becomes `/`), cut at the
- * first `?` or `#` so query parameters and fragments can never leak, control
- * characters removed, and bounded to 120 characters.
+ * Normalizes a `path` down to a bare pathname: must be a string starting with
+ * `/` (anything else becomes `/`), cut at the first `?` or `#`, control
+ * characters removed, bounded to 120 characters.
  */
 export const sanitizePagePath = (value: unknown): string => {
 	if (typeof value !== "string" || !value.startsWith("/")) return "/";
@@ -49,71 +51,13 @@ export const sanitizePagePath = (value: unknown): string => {
 	return pathname.startsWith("/") ? pathname : "/";
 };
 
-/**
- * Builds the exact wire payload. Always overrides `site` with
- * `local-operator-docs` so a caller (or spoofed client body) can never post
- * another site's pageviews through the docs endpoint.
- */
+/** Builds `{site: "local-operator-docs", path}` with sanitized pathname. */
 export const buildDocsPageviewPayload = (
-	input: unknown,
-): DocsPageviewPayload => {
-	const path =
-		input !== null && typeof input === "object" && !Array.isArray(input)
-			? sanitizePagePath((input as Record<string, unknown>).path)
-			: "/";
-	return { site: DOCS_PAGEVIEW_SITE, path };
-};
-
-/**
- * Parses a raw request body for the route handler. Returns `null` (drop, do
- * not forward) for oversized bodies (>2KB bytes or >2048 chars), malformed
- * JSON or non-object JSON; forwards valid objects with forced `site` and a
- * sanitized `path`. Bounds are measured in UTF-8 bytes as well as JS length so
- * multi-byte input can never exceed agent-server's 2KB cap.
- */
-export const parsePageviewRequestBody = (
-	raw: string,
-): DocsPageviewPayload | null => {
-	if (
-		raw.length > MAX_BEACON_BODY_CHARS ||
-		new TextEncoder().encode(raw).byteLength > MAX_BEACON_BODY_CHARS
-	) {
-		return null;
-	}
-	try {
-		const parsed: unknown = JSON.parse(raw);
-		if (
-			parsed === null ||
-			typeof parsed !== "object" ||
-			Array.isArray(parsed)
-		) {
-			return null;
-		}
-		return buildDocsPageviewPayload(parsed);
-	} catch {
-		return null;
-	}
-};
-
-/**
- * Same-origin guard for the cookieless route: a browser `Origin` header, when
- * present, must match the request `Host` (or be the production docs origin).
- * Requests without `Origin` (non-browser clients) pass here; `agent-server`
- * applies its own origin and rate-limit policy downstream.
- */
-export const isSameOriginPageviewRequest = (request: Request): boolean => {
-	const origin = request.headers.get("origin");
-	if (!origin) return true;
-	let originUrl: URL;
-	try {
-		originUrl = new URL(origin);
-	} catch {
-		return false;
-	}
-	const host = request.headers.get("host") ?? "";
-	if (host && originUrl.host === host) return true;
-	return originUrl.host === "docs.local-operator.com";
-};
+	pathname: unknown,
+): DocsPageviewPayload => ({
+	site: DOCS_PAGEVIEW_SITE,
+	path: sanitizePagePath(pathname),
+});
 
 /** Production host gate for the client beacon. Localhost only when a test opts in. */
 export const shouldTrackDocsPageview = (
@@ -129,49 +73,52 @@ export const shouldTrackDocsPageview = (
 };
 
 export interface DocsBeaconTransport {
-	sendBeacon?: (url: string, data?: Blob) => boolean;
 	fetch?: (
 		input: string,
-		init?: {
+		init: {
 			method: string;
 			headers: Record<string, string>;
 			body: string;
+			credentials: "omit";
 			keepalive: boolean;
 		},
 	) => Promise<unknown>;
+	sendBeacon?: (url: string, data?: Blob) => boolean;
 }
 
 /**
- * Sends one beacon to the same-origin route: `sendBeacon` with an explicit
- * `application/json` Blob first, falling back to `fetch` with `keepalive`
- * only when `sendBeacon` is missing or returns `false`. Never throws and
- * never retries — an analytics failure must be invisible to readers.
+ * Sends one beacon directly to `https://api.radienthq.com/v1/telemetry/pageviews`
+ * via `fetch` (`text/plain`, `credentials: "omit"`, `keepalive: true`). Falls
+ * back to `sendBeacon` (`text/plain` Blob) ONLY when `fetch` is undefined or
+ * throws synchronously — never after an async fetch failure, which would risk
+ * double-counting. Never throws and never retries.
  */
 export const sendDocsPageviewBeacon = (
 	endpoint: string,
 	payload: DocsPageviewPayload,
 	transport: DocsBeaconTransport,
 ): void => {
-	try {
-		const body = JSON.stringify(payload);
-		if (typeof transport.sendBeacon === "function") {
-			const queued = transport.sendBeacon(
-				endpoint,
-				new Blob([body], { type: "application/json" }),
-			);
-			if (queued) return;
+	const body = JSON.stringify(payload);
+	if (typeof transport.fetch === "function") {
+		try {
+			const pending = transport.fetch(endpoint, {
+				method: "POST",
+				headers: { "Content-Type": "text/plain" },
+				body,
+				credentials: "omit",
+				keepalive: true,
+			});
+			void Promise.resolve(pending).catch(() => {});
+			return;
+		} catch {
+			// Sync throw only: fall back to sendBeacon once below.
 		}
-		if (typeof transport.fetch === "function") {
-			void Promise.resolve(
-				transport.fetch(endpoint, {
-					method: "POST",
-					headers: { "Content-Type": "application/json" },
-					body,
-					keepalive: true,
-				}),
-			).catch(() => {});
+	}
+	if (typeof transport.sendBeacon === "function") {
+		try {
+			transport.sendBeacon(endpoint, new Blob([body], { type: "text/plain" }));
+		} catch {
+			// Fire-and-forget by design.
 		}
-	} catch {
-		// Fire-and-forget by design.
 	}
 };

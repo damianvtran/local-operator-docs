@@ -10,14 +10,15 @@ import {
 } from "@/lib/first-party-pageview";
 
 /**
- * Cookieless first-party pageview beacon (./../lib/first-party-pageview.ts).
- * Renders nothing and never touches cookies or Web Storage.
+ * Cookieless pageview beacon posting straight to `api.radienthq.com`
+ * (./../lib/first-party-pageview.ts). Renders nothing and never touches
+ * cookies or Web Storage.
  *
  * Keyed on `usePathname()` only — never `useSearchParams()` or `location.hash`
  * — so query parameters and fragments never leave the browser and hash
  * navigation does not count as a new page. `lastSentPathRef` is initialized
  * once per component mount (survives StrictMode effect replay) and updated
- * BEFORE the async send, so a double effect can never double-count.
+ * BEFORE the send, so a double effect can never double-count.
  *
  * `allowLocalhostForTests` exists solely for explicit test invocations; the
  * root layout never passes it, so production and dev `next dev` runs on
@@ -40,15 +41,15 @@ export function FirstPartyPageview({
 		}
 
 		const timer = setTimeout(() => {
-			const payload = buildDocsPageviewPayload({ path: pathname });
+			const payload = buildDocsPageviewPayload(pathname);
 			if (lastSentPathRef.current === payload.path) return;
 			lastSentPathRef.current = payload.path;
 			sendDocsPageviewBeacon(DOCS_PAGEVIEW_ENDPOINT, payload, {
+				fetch: (input, init) => window.fetch(input, init),
 				sendBeacon:
 					typeof navigator.sendBeacon === "function"
 						? navigator.sendBeacon.bind(navigator)
 						: undefined,
-				fetch: (input, init) => window.fetch(input, init),
 			});
 		}, 0);
 
