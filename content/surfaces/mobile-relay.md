@@ -131,6 +131,42 @@ The phone is a controller, not a second agent. From it you can:
 Schedules are read-only on the phone. Projects support the writes you need
 away from the desk: create one, add or complete a milestone.
 
+## Phone language and RTL
+
+After you connect, the phone follows the **backend's `language` setting** on
+your computer — the same `language` key in `~/.local-operator/config.yml`
+(default `auto`) that the TUI and desktop app use. There is no separate phone
+language preference once connected: backend state is authoritative.
+
+- **Before you connect (login page):** the password page served by the relay
+  daemon renders in the host daemon's resolved language, with `<html lang>`
+  and `dir` set from that locale. When the page is right-to-left (`dir="rtl"`
+  for Arabic or Urdu), the password input itself is still `dir="ltr"` so the
+  caret and typed characters behave predictably.
+- **After you connect:** the relay's resolved language governs the phone pages.
+  It is resolved by the backend chain (`config.yml` `language` when not `auto`,
+  then `LOP_LANG`, then OS language, then `en`, with `LOP_I18N=0` forcing
+  English) and filtered through that release's shipped set. A recognized
+  locale that has not shipped yet renders English source — including English
+  plural and formatting rules — rather than your next preference.
+- **Changing it from the phone:** `/language` works in the phone's slash sheet.
+  Bare `/language` reports the current language and lists the accepted values
+  inline (`auto` plus the shipped locale tags), because the sheet has no
+  argument picker. `/language fr` or `/language auto` saves the shared backend
+  setting and replies with a receipt in the new language. An unrecognized or
+  not-yet-shipped value is refused with an inline list
+  (`unknown language <value> — available: …`), unlike the TUI's refusal, which
+  says `press space to list values` so you browse in its picker.
+- **Full RTL mirroring:** relay web pages mirror their layout right-to-left for
+  Arabic (`ar`, العربية) and Urdu (`ur`, اردو) — `dir="rtl"`, logical layout
+  properties and mirrored directional controls — while keeping code,
+  commands, file paths and terminal output in left-to-right islands. The
+  other ten supported languages stay left-to-right.
+
+For the full 12-language table with native names, tag normalization and the
+resolution chain, see
+[Language and locale](/tui/quickstart#language-and-locale).
+
 ## Security invariants
 
 - The daemon is loopback-only. It is not a server you expose; the tunnel is.
@@ -148,4 +184,5 @@ away from the desk: create one, add or complete a milestone.
 A native client for this relay, [Local Operator Mobile](/surfaces/mobile-app),
 is still in development: there is no App Store, TestFlight or Google Play
 build, and no GitHub Release. It speaks the same relay described
-here, so the computer side of this page is what it connects to.
+here, so the computer side of this page is what it connects to — and it
+follows the relay's resolved language too ([Language](/surfaces/mobile-app#language)).

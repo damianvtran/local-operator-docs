@@ -142,6 +142,51 @@ to install by hand, re-download from the
 settings stay where they are. The runtime side (`lop update`) is covered in
 [Updating Local Operator](/getting-started/updating).
 
+## Interface language
+
+The desktop app shares one `language` setting with the terminal and backend on
+your computer. Changing it in the app writes the **same backend `language` key**
+in `~/.local-operator/config.yml` — not a separate desktop-only override — so
+the desktop app and a TUI running on the same machine follow the same choice.
+
+- **Change it in Settings:** open **Settings** and choose **Interface language**
+  (or run **Change interface language** from the command palette). Pick `auto`
+  or one of the shipped languages — the choice saves immediately and applies
+  live. It writes the backend setting; you can also switch from a terminal with
+  `/language fr` (or `/language auto`) and the desktop app picks up the change
+  from its config stream. Surfaces without live refresh pick it up on reconnect
+  or restart.
+- **What `auto` does:** `auto` (the default) resolves in order through
+  `LOP_LANG` (when set), your operating system's language preferences, and
+  finally English — unless `config.yml` pins an explicit tag, which beats
+  `LOP_LANG`. `LOP_I18N=0` forces English. Supported locale tags normalize the
+  same way everywhere (`fr-CA` to `fr`, `pt-BR` and `pt-PT` to `pt`, `zh` to
+  `zh-CN`; Traditional Chinese `zh-Hant`/`zh-TW` does not map to Simplified).
+- **Recognized vs shipped:** Settings offers `auto` plus the locales enabled in
+  the connected release's shipped set. A recognized locale that has not
+  shipped yet — and any key or namespace missing from an enabled locale —
+  renders English source with English plural and formatting rules.
+
+See [Language and locale](/tui/quickstart#language-and-locale) for the full
+resolution chain and `config.yml` examples. The 12 recognized languages are
+English (`en`), Français (`fr`), Español (`es`), 简体中文 (`zh-CN`), Русский
+(`ru`), Tiếng Việt (`vi`), اردو (`ur`), हिन्दी (`hi`), العربية (`ar`), 한국어
+(`ko`), Português (`pt`) and Українська (`uk`) — linked to their codes and
+directions in that table.
+
+**Direction and RTL mirroring.** The backend advertises the resolved language
+(`language`) and its text direction (`language_direction` — `rtl` when the
+resolved active language is `ar` or `ur`, `ltr` otherwise), and the app applies
+the matching document `lang` and `dir`. For Arabic (`ar`, العربية) and Urdu
+(`ur`, اردو) the desktop interface mirrors right-to-left — layout, panels and
+directional icons — while keeping code, file paths, diffs and terminal output
+in left-to-right islands. All ten other supported languages are left-to-right.
+
+The public [Local Operator website](https://local-operator.com) is independent
+of this setting: it serves all 12 languages through URL prefixes (`/` for
+English, `/fr`, `/zh-cn`, `/ar` and so on). See
+[Languages across surfaces](/getting-started/choose-your-surface#languages-across-surfaces).
+
 {% cards %}
 {% card title="Choose your surface" href="/getting-started/choose-your-surface" icon="compass" %}
 When the desktop app is the right front end — and when the terminal is.

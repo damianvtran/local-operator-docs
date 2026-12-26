@@ -115,6 +115,37 @@ approval, **Deny** refuses that action and the turn continues. For proactive
 output, `/aida pause` holds her check-ins; `aida.enabled=false` (or
 `LOCAL_OPERATOR_NO_AIDA=1`) switches her off entirely.
 
+## What languages does Local Operator support?
+
+Local Operator recognizes 12 interface languages:
+
+- **Left-to-right (10):** English (`en`), Français — French (`fr`), Español —
+  Spanish (`es`), 简体中文 — Chinese (Simplified) (`zh-CN`), Русский — Russian
+  (`ru`), Tiếng Việt — Vietnamese (`vi`), हिन्दी — Hindi (`hi`), 한국어 — Korean
+  (`ko`), Português — Portuguese (`pt`) and Українська — Ukrainian (`uk`).
+- **Right-to-left (2):** اردو — Urdu (`ur`) and العربية — Arabic (`ar`). Only
+  `ar` and `ur` are RTL.
+
+The terminal, desktop app, relay web pages and native mobile app share one
+backend `language` setting (`auto` by default in `~/.local-operator/config.yml`).
+Change it with `/language <tag>` (for example `/language fr` or `/language auto`;
+bare `/language` or its alias `/lang` shows the active language), from
+`/settings` in the TUI, or from **Interface language** in the desktop app's
+Settings. A language activates once its audited translations are enabled in
+that release's shipped set; a recognized but not-yet-shipped locale renders
+English for now.
+
+Desktop, relay web and mobile interfaces mirror right-to-left for Arabic and
+Urdu. The TUI keeps a left-to-right layout with best-effort bidi isolation and
+needs a terminal emulator with bidi reordering and Arabic shaping. The full
+table, resolution order and terminal details are in
+[Language and locale](/tui/quickstart#language-and-locale).
+
+The public [Local Operator website](https://local-operator.com) is available
+in all 12 languages independently of your app's `language` setting: English
+is unprefixed (`/`) and the others use URL prefixes such as `/fr`, `/zh-cn`
+and `/ar`.
+
 {% cards %}
 {% card title="Why Local Operator" href="/about/why" icon="sparkles" %}
 The longer argument — and when a different tool is the better fit.
