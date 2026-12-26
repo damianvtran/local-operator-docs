@@ -3,7 +3,7 @@
 The documentation site for [Local Operator](https://local-operator.com) — guides for the
 TUI, the desktop app, workflow automations, remote access and the Python SDK.
 
-Built with Next.js + Tailwind, deployed on Railway at **https://docs.local-operator.com**.
+Built with Next.js + Tailwind, deployed at **https://docs.local-operator.com** on `radient-prod-eks` behind the shared prod ALB (Argo CD promotion from `radient-environments` via `deploy-prod`).
 
 > This repository is the documentation site only. The agent runtime lives in
 > [`damianvtran/local-operator`](https://github.com/damianvtran/local-operator); the desktop app

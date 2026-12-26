@@ -35,6 +35,43 @@ The surfaces are not separate products with separate state:
   `lop exec --workstream`) stay the human path — and the fallback where the
   tool is absent.
 
+## Languages across surfaces
+
+On your computer, the terminal, desktop app, mobile relay pages and connected
+native mobile app share **one backend `language` setting** in
+`~/.local-operator/config.yml` (`auto` by default). Local Operator recognizes
+12 languages — Arabic (`ar`) and Urdu (`ur`) are right-to-left, and the other
+ten are left-to-right — and each language activates in a release once its
+independent translation audit passes and it joins that release's shipped set
+(unshipped candidates fall back to English). Each surface presents that
+shared setting a little differently:
+
+- [Terminal (TUI)](/tui/quickstart#language-and-locale) — `/language` (alias
+  `/lang`), `/settings`, `LOP_LANG` or `config.yml`. Keeps an LTR layout with
+  best-effort bidi isolation; Arabic and Urdu need a terminal with bidi
+  reordering and Arabic shaping.
+- [Desktop app](/surfaces/desktop#interface-language) — the **Interface
+  language** row in Settings writes the same backend value and mirrors the
+  full app layout for Arabic and Urdu.
+- [Mobile relay](/surfaces/mobile-relay#phone-language-and-rtl) — the login
+  page uses the daemon's resolved language; after connecting, the backend's
+  language is authoritative (`/language` works in the phone slash sheet) with
+  full web RTL mirroring.
+- [Mobile app](/surfaces/mobile-app#language) — receives the relay's resolved
+  language live over the relay's config stream, mirrors for Arabic and Urdu,
+  and follows the languages enabled in the build.
+
+The public website at [local-operator.com](https://local-operator.com) is
+**independent of app `config.yml`**: all 12 languages are available there now
+through URL prefixes. English is unprefixed (`/`) and the non-English prefixes
+are `/fr`, `/es`, `/zh-cn`, `/ru`, `/vi`, `/ur`, `/hi`, `/ar`, `/ko`, `/pt` and
+`/uk`. URL segments are lowercase, while `<html lang>` carries the canonical
+tag (Chinese pages use `lang="zh-CN"`, and RTL pages add `dir="rtl"`). On a
+first visit to an unprefixed page the site checks your ordered browser
+language preferences (`navigator.languages`); choosing a language in its
+language switcher saves `lo-locale` in browser `localStorage` and suppresses
+further automatic redirects.
+
 {% cards %}
 {% card title="Quickstart" href="/getting-started/quickstart" icon="rocket" %}
 Already know what you want? Sign in and run a first task.

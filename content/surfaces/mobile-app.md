@@ -140,6 +140,43 @@ a milestone, delete behind a confirm.
   editing live on the desktop and the terminal. And the checkpoint rail marks
   the conversation without jumping between marks yet.
 
+## Language
+
+The native app follows the connected relay's resolved language rather than a
+separate phone-side language setting:
+
+- **Live updates from the relay.** While connected, the app listens to the
+  relay's `config` event stream, which carries the backend's resolved
+  `language` tag (already resolved from `auto` and filtered to the relay's
+  enabled locales). Each `config` frame updates the app's language store and
+  refreshes its copy and text direction live — no app restart needed. If an
+  older relay does not serve that stream, the app keeps its last good value or
+  English source rather than retrying a missing route.
+- **Follows the languages enabled in the build.** The app renders a language
+  once it is enabled in both the relay's shipped set and the app's own bundled
+  catalogues. When the relay's language is not bundled in that app build — or a
+  specific string is missing from that locale's bundled strings — the app
+  falls back to the **English source** string and formats plurals with English
+  rules, never showing a raw message key.
+- **Right-to-left for Arabic and Urdu.** When the active language resolves to
+  Arabic (`ar`, العربية) or Urdu (`ur`, اردو), the app applies right-to-left
+  layout direction live across its screens, with direction-aware back icons
+  and left-to-right layout for commands, paths and code (set on the component
+  at render time rather than by inserting bidi control characters into
+  strings). Left-to-right languages follow their natural script direction.
+- **Switching from the phone.** `/language` works in a session's slash
+  commands: bare `/language` shows the active language and accepted values,
+  and `/language <tag>` (for example `/language fr` or `/language auto`)
+  writes the shared backend `language` setting on your computer. Because that
+  setting is shared, the terminal and desktop app follow too, and the new
+  language arrives back on the phone over the `config` stream.
+
+The 12 recognized languages, their native names and codes (`ar` and `ur` are
+RTL; the rest are LTR), and the full resolution chain are listed in
+[Language and locale](/tui/quickstart#language-and-locale). See also
+[Phone language and RTL](/surfaces/mobile-relay#phone-language-and-rtl) for
+the relay's login page and web behavior.
+
 {% cards %}
 {% card title="Mobile relay" href="/surfaces/mobile-relay" icon="smartphone" %}
 The transport behind the app — how a phone reaches your computer at all.

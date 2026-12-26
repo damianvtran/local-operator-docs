@@ -3,8 +3,9 @@
 The documentation site for Local Operator — guides for the terminal UI, the
 desktop app, the mobile relay, the browser extension, workflow automations,
 exec mode, the Python SDK and the wider ecosystem. Deployed at
-**https://docs.local-operator.com** (Railway), source on GitHub
-(`damianvtran/local-operator-docs`).
+**https://docs.local-operator.com** (Kubernetes Deployment `local-operator-docs`
+on `radient-prod-eks`, rolled by Argo CD and published through the shared prod
+ALB), source on GitHub (`damianvtran/local-operator-docs`).
 
 This file is the maintenance guide: what the parts are, how the generated
 artifacts stay in sync with the content, and the exact commands the repo's
@@ -100,8 +101,48 @@ pnpm build         # prebuild (generate-versions + generate-search-index + desig
 ```
 
 CI (`.github/workflows/ci.yml`) runs all four on every PR and every push to
-`main`. Railway runs `pnpm build` + `pnpm start` on deploy; if it fails, the
-previous deployment stays live.
+`main`. Production does not build from source on deploy: a reviewed
+`deploy-prod` promotion in `radient-infra` pins a built container image tag in
+`radient-environments`, and Argo CD rolls that image on `radient-prod-eks`
+(see "Deployment" below).
+
+## Languages and locale docs
+
+- **Canonical 12-locale table.** `content/tui/quickstart.md`
+  (`## Language and locale`, anchor `#language-and-locale`) holds the canonical
+  table (Code, Native name, English name, Direction), pinned by
+  `tests/i18n-docs.test.ts` along with cross-page anchors and the rule against
+  raw bidi control characters in prose.
+- **Sync with core.** When a locale is added, removed or re-purposed in
+  `local-operator`, update this table and `tests/i18n-docs.test.ts` from the
+  core manifest `i18n/languages.json` (`code`, `native`, `english`, `dir`) and
+  `SUPPORTED_LOCALES` in `local_operator/i18n/resolve.py` in the same change.
+- **One app `language` setting vs website URL locale.** The app `language`
+  setting in `~/.local-operator/config.yml` (default `auto`) is one backend
+  setting shared by TUI, desktop and connected clients (`/language`, `/settings`
+  and desktop Settings all write it). The public marketing website's locale is
+  URL/browser-based (English unprefixed, `/zh-cn` lowercase prefix,
+  `localStorage["lo-locale"]` memory) and independent of app `config.yml`.
+- **Recognized vs shipped.** `SUPPORTED_LOCALES` / `i18n/languages.json` is
+  recognition vocabulary only. What `/settings` and `/language` offer and what
+  `resolve_language()` renders come from the build's `data/shipped.json`
+  (locales whose carried catalogues passed independent audit). A supported
+  but unshipped candidate — and any missing key/namespace — renders English
+  source with English plural/formatting rules. Keep rollout wording evergreen
+  (never hardcode "ships exactly N today").
+- **RTL is `ar` and `ur` only.** Desktop, relay web and mobile UI surfaces
+  mirror fully for RTL; the TUI keeps an LTR layout with best-effort bidi
+  isolation (`RLI`/`PDI` around RTL lines, `LRI`/`PDI` around technical spans)
+  and requires terminal bidi reordering and Arabic shaping. Explain isolates
+  in words or code spans — never paste raw invisible bidi control characters
+  into Markdown prose. Settings-registry labels/help, palette labels and
+  session/agent names paint as English source in the TUI.
+- **Leave frontmatter and H1 alone for copy updates.** `og-cards-in-sync`
+  fingerprints each page's H1 title, frontmatter `description` and nav
+  `section` label against its committed card. Changing any of them requires
+  regenerating cards with `pnpm og` — which needs a browser-capture
+  environment and is run only by maintainers in that environment. Prefer
+  editing body sections so locale docs changes never force an OG re-render.
 
 ## Design essentials
 
