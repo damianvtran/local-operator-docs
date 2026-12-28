@@ -1,15 +1,15 @@
 ---
-description: The open-source native iOS and Android client for Local Operator — follow, steer and approve your computer's sessions from a phone.
+description: The source-available native iOS and Android client for Local Operator — follow, steer and approve your computer's sessions from a phone.
 section: surfaces
 order: 4
 ---
 
 # Mobile app
 
-**Local Operator Mobile** is the open-source, native iOS and Android client for
-the [mobile relay](/surfaces/mobile-relay): the sessions running on your
-computer, in your pocket. Follow a session as it works, steer it or stop it,
-answer the approvals and questions it raises, start new work, and move a
+**Local Operator Mobile** is the source-available, native iOS and Android
+client for the [mobile relay](/surfaces/mobile-relay): the sessions running on
+your computer, in your pocket. Follow a session as it works, steer it or stop
+it, answer the approvals and questions it raises, start new work, and move a
 session between your machines — reached through a Radient personal tunnel, or
 any tunnel or URL you run yourself plus the relay password.
 
