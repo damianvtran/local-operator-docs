@@ -72,9 +72,9 @@ export const OG_CARDS: Record<string, OgCard> = {
 		source: "bb6ff8784d29",
 	},
 	"/surfaces/mobile-app": {
-		file: "/og/surfaces-mobile-app.b7e74e1d.png",
-		alt: "Local Operator Docs. Mobile app. The open-source native iOS and Android client for Local Operator — follow, steer and approve your computer's sessions from a phone.",
-		source: "b7e74e1db9a6",
+		file: "/og/surfaces-mobile-app.3c37dfed.png",
+		alt: "Local Operator Docs. Mobile app. The source-available native iOS and Android client for Local Operator — follow, steer and approve your computer's sessions from a phone.",
+		source: "3c37dfed91cf",
 	},
 	"/surfaces/browser-extension": {
 		file: "/og/surfaces-browser-extension.082c7f58.png",

@@ -13,8 +13,8 @@ import { SITE } from "./site";
  * The shapes follow the current guidance for docs properties:
  *
  *   - home: `WebSite` (the property itself) plus `SoftwareApplication` (what
- *     the docs are about — free, MIT, macOS/Windows/Linux, with the version
- *     the build resolved);
+ *     the docs are about — free and source-available under MITNC-1.1,
+ *     macOS/Windows/Linux, with the version the build resolved);
  *   - docs pages: `TechArticle` (schema.org's article subtype for technical
  *     documentation) plus a `BreadcrumbList` that mirrors the visible trail.
  *
@@ -55,7 +55,7 @@ export function softwareApplicationSchema(version: string): JsonLdObject {
 		operatingSystem: "macOS, Windows, Linux",
 		softwareVersion: version,
 		isAccessibleForFree: true,
-		license: "https://opensource.org/license/mit",
+		license: "https://github.com/the-shop/mitnc/blob/v1.1/LICENSE",
 		downloadUrl: SITE.downloads,
 		codeRepository: SITE.github,
 		sameAs: [SITE.github, SITE.marketing],

@@ -115,7 +115,7 @@ export function Footer() {
 			</div>
 			<div className="border-t border-hairline">
 				<div className="mx-auto flex w-full max-w-[96rem] items-center justify-between gap-4 px-4 py-4 text-meta text-ink-dim">
-					<span>MIT-licensed, like the runtime.</span>
+					<span>Source-available under MITNC-1.1, like the runtime.</span>
 					<VersionNote initial={buildVersions().backend} />
 				</div>
 			</div>

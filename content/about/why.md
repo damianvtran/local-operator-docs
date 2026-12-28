@@ -89,8 +89,8 @@ switched off entirely.
 
 ## Open and extensible
 
-- **MIT and readable.** The runtime is open source; you can read exactly
-  what it does.
+- **Source-available and readable.** The runtime is source-available under the
+  MIT + No Capture License (MITNC-1.1); you can read exactly what it does.
 - **Your models.** Subscriptions via login (Claude, ChatGPT, Kimi, Grok,
   Z.AI, Qwen), API keys, or local servers (LM Studio, Ollama, vLLM,
   llama.cpp) — and an OpenAI-compatible escape hatch for anything else.

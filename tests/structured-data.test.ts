@@ -39,6 +39,9 @@ describe("software application schema", () => {
 		const schema = roundTrips(softwareApplicationSchema("9.9.9"));
 		expect(schema["@type"]).toBe("SoftwareApplication");
 		expect(schema.softwareVersion).toBe("9.9.9");
+		expect(schema.license).toBe(
+			"https://github.com/the-shop/mitnc/blob/v1.1/LICENSE",
+		);
 		expect(schema.offers).toEqual({
 			"@type": "Offer",
 			price: "0",
