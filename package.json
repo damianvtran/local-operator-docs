@@ -2,6 +2,7 @@
 	"name": "local-operator-docs",
 	"version": "0.1.0",
 	"private": true,
+	"license": "SEE LICENSE IN LICENSE",
 	"packageManager": "pnpm@12.6.0",
 	"engines": {
 		"npm": "please-use-pnpm",

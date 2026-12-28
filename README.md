@@ -129,3 +129,8 @@ Every push to `main` builds and pushes the image from
 Promotion is a `newTag` commit in `radient-environments` that Argo CD syncs —
 see `AGENTS.md` → Deployment. CI runs lint, typecheck, tests and a production
 build on every push.
+
+## License
+
+Source-available under the MIT + No Capture License (MITNC-1.1) — see
+[`LICENSE`](./LICENSE) for the full text.

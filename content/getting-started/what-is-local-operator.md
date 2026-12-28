@@ -12,9 +12,10 @@ a task the way you would to someone sitting at your desk — *sort this folder*,
 invoices* — and it works: running commands, editing files, reading the web,
 and, in Ask mode, asking for approval before it writes or runs a command.
 
-It is open source (MIT), and it does not need a cloud account. Your sessions,
-credentials and configuration live in `~/.local-operator/` on your computer,
-and model calls go to whichever provider you signed in to.
+It is source-available under the MIT + No Capture License (MITNC-1.1), and it
+does not need a cloud account. Your sessions, credentials and configuration
+live in `~/.local-operator/` on your computer, and model calls go to whichever
+provider you signed in to.
 
 ## One runtime, every surface
 

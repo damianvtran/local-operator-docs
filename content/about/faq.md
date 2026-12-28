@@ -48,9 +48,10 @@ Switch provider or model mid-conversation from the model picker.
 
 ## What does it cost?
 
-Local Operator itself is free and open source (MIT). Model use is billed by
-whichever provider you signed in to — your existing subscription, or your
-API usage — and local models cost nothing beyond your hardware.
+Local Operator itself is free and source-available under the MIT + No Capture
+License (MITNC-1.1). Model use is billed by whichever provider you signed in
+to — your existing subscription, or your API usage — and local models cost
+nothing beyond your hardware.
 
 ## Does it work offline?
 
