@@ -62,26 +62,30 @@ use.
 - **`headroom`** prefers the cached quota with the most remaining capacity.
 - **`fair`** spreads sessions stably without ranking reset times or headroom.
 
-Reset-soonest uses fresh cached reports, not a new blocking quota probe. Weekly
+Reset-soonest uses cached reports, not a new blocking quota probe. Weekly
 resets within **60 seconds, inclusive**, of the earliest reset in a bucket use
 the five-hour reset as the next preference; five-hour ties use the same inclusive
 60-second rule, then stable spreading. Buckets are measured from their earliest
-reset, not a chain of neighbouring times. If several weekly allowances apply,
+reset, not a chain of neighboring times. If several weekly allowances apply,
 the earliest future refill is useful for preference, but every applicable cap
 still gates eligibility.
 
 Unknown weekly timing stays neutral rather than receiving a made-up deadline.
 Without comparable weekly evidence, comparable five-hour resets can be used;
 without comparable resets, use stable session spreading. Calls without a
-session keep the existing round-robin behavior. Reports older than 30 minutes,
-past or malformed reset dates, future-dated reports and unsupported windows do
-not supply a reset preference. Missing evidence is not proof of an outage or
-permission to spend paid credits.
+session keep the existing round-robin behavior. A report older than 30 minutes
+no longer counts as healthy or a proven reopening, but each reset deadline
+still in the future and within its own window's period of the fetch keeps
+ranking; a garbled one beyond that bound is dropped on its own. A stale report
+with an elapsed or reset-less measured window, or a paid balance, ranks neutral.
+Missing, malformed, past, future-fetched or unsupported reset evidence invents
+no deadline. Missing evidence is not proof of an outage or permission to spend
+paid credits.
 
 The preference does **not** reorder your provider/model fallback chain, activate
 credits, promote a paid credential tier or change the existing reserve and
-recovery rules. `/accounts` shows the signed-in pool; `/usage` shows cached plan
-windows and account spend.
+recovery rules. `/accounts` shows the signed-in pool; `/usage` paints cached
+plan windows and account spend first, then refreshes them live.
 
 ## Why does a conversation stay on one account?
 
