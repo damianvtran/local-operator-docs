@@ -96,8 +96,9 @@ The lease starts when the successful request was sent and expires according to
 that request's actual cache mode. Anthropic cache markers supply five-minute or
 one-hour lifetimes. Supported public OpenAI modes use their documented request
 setting/default where known; Codex and legacy chat modes use a bounded
-five-minute local heuristic. Unsupported adapters have zero lifetime and create
-no affinity lease. **None of these hints guarantees a provider cache hit.**
+five-minute local heuristic; Gemini and Vertex requests use bounded five-minute
+or one-hour heuristics. Adapters with no known cache lifetime create no
+affinity lease. **None of these hints guarantees a provider cache hit.**
 
 Expiry re-enters the chosen policy even in an old conversation. Resuming on the
 same computer keeps the original expiry, not a new lease; copying a transcript
